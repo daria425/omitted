@@ -1,0 +1,15 @@
+[project]
+name = "conflicting-summary-test"
+version = "0.1.0"
+description = "Do contradictions between documents survive the handoff between agents?"
+requires-python = ">=3.12"
+dependencies = [
+    "langfuse>=5.3.0",
+    "openai>=3.76.1",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

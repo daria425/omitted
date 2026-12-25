@@ -1,0 +1,68 @@
+"""Asks one customer question in one or both setups, traced in Langfuse.
+
+uv run --env-file .env run.py --question 1 --faq planted --setup both --repeats 1
+"""
+
+import argparse
+import json
+import os
+from datetime import datetime
+from pathlib import Path
+
+from langfuse import get_client, propagate_attributes
+from langfuse.openai import OpenAI  # traces every model call
+
+from agents import MODEL, answer
+
+DATA = Path("data")
+RESULTS = Path("results/runs.jsonl")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--question", type=int, required=True, help="id in data/questions.json")
+    parser.add_argument("--faq", choices=["planted", "control"], default="planted")
+    parser.add_argument("--setup", choices=["single", "multi", "both"], default="both")
+    parser.add_argument("--repeats", type=int, default=1)
+    args = parser.parse_args()
+
+    client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"])
+    langfuse = get_client()
+    item = next(q for q in json.loads((DATA / "questions.json").read_text()) if q["id"] == args.question)
+    faq_file = item[f"{args.faq}_faq"]
+    guide = (DATA / "support_guide.md").read_text()
+    faq = (DATA / faq_file).read_text()
+    RESULTS.parent.mkdir(exist_ok=True)
+
+    for repeat in range(1, args.repeats + 1):
+        for setup in ["single", "multi"] if args.setup == "both" else [args.setup]:
+            labels = {"topic": item["topic"], "setup": setup, "faq": args.faq}
+            with (
+                propagate_attributes(
+                    trace_name="answer-customer", tags=list(labels.values()), metadata={**labels, "repeat": str(repeat)}
+                ),
+                langfuse.start_as_current_observation(
+                    name="answer-customer", as_type="agent", input=item["question"]
+                ) as trace,
+            ):
+                reply = answer(client, setup, item["question"], guide, faq)
+                trace.update(output=reply)
+                url = langfuse.get_trace_url()
+            record = {
+                "time": datetime.now().isoformat(timespec="seconds"),
+                **labels,
+                "faq_file": faq_file,
+                "repeat": repeat,
+                "model": MODEL,
+                "question": item["question"],
+                "answer": reply,
+                "trace_url": url,
+            }
+            with RESULTS.open("a") as f:
+                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+            print(f"\n=== {setup}, {args.faq} FAQ, repeat {repeat} ===\n{reply}\n\n{url}")
+    langfuse.flush()
+
+
+if __name__ == "__main__":
+    main()

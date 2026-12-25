@@ -16,17 +16,20 @@ The paper planted conflicting numbers in documents and found that most were lost
 
 ## The scenario
 
-A customer asks the Loyally CRM support chatbot a question. One helper checks the support guide and another checks the FAQ, as a lightweight simulation of a multi-agent system. The chatbot answers using only their two reports.
+A customer asks the Loyally CRM support chatbot a question. The answer is in the support guide and the FAQ, which agents open with file tools (`grep` and `read_file`). Documents are never pasted into the prompt. Two setups, with the same chatbot prompt and model:
 
-The chatbot is told to say so if it can't give a reliable answer. Nobody is told that the documents may disagree.
+- **Single agent (baseline):** the chatbot opens both documents itself and sees the original text.
+- **Multi-agent:** the chatbot asks two specialists. Each can open only its own document and replies with a report. The chatbot sees only the reports.
 
-**Baseline:** a single agent gets the same question, reads both full documents itself and answers, with the same model and the same instruction to say so if it can't give a reliable answer. This separates conflicts lost in the handoff from conflicts the model saw but didn't mention.
+The baseline separates conflicts lost in the handoff from conflicts the model saw but didn't mention.
+
+The chatbot is told to check both sources, and to say so if it can't give a reliable answer. Nobody is told that the documents may disagree.
 
 ## What changes
 
 1. **The FAQ:** either it agrees with the support guide (control) or it contradicts it on one point. The support guide never changes.
-2. **Who reads the documents:** a single agent (baseline), or two helpers reporting to the chatbot.
-3. **How helpers report back:** either an ordinary summary, or a list of every relevant rule with an exact quote.
+2. **Who opens the documents:** the chatbot itself (baseline), or two specialists reporting to it.
+3. **How specialists report back:** either an ordinary summary, or a list of every relevant rule with an exact quote.
 
 ## The documents
 
@@ -54,7 +57,8 @@ Ask each question with its contradiction planted and with the control FAQ, sever
 
 ## What to look for
 
-- **Did both sides reach the chatbot?** (multi-agent only) If not, the conflict was lost in the handoff.
+- **Did the agents read both sides?** If not, the conflict was never found, so the run says nothing about the handoff.
+- **Did both sides reach the chatbot?** (multi-agent only) If they were found but not reported, the conflict was lost in the handoff.
 - **What did the chatbot do?** It flagged the conflict, picked a side without saying so, contradicted itself, or left the point out.
 - **Did it report a conflict in the control?** That's a false alarm.
 
@@ -64,6 +68,11 @@ Ask each question with its contradiction planted and with the control FAQ, sever
 - `data/faq_v0_control.md` and `faq_v1` to `faq_v5`, one per contradiction
 - `data/questions.json`, the customer questions and which FAQ versions go with them
 - `data/answer_key.json`, for scoring only; the agents must never see it
+- `prompts.py`, everything the agents are told
+- `files.py`, the file tools; agents see the FAQ as `faq.md` so the real file name doesn't give the topic away
+- `agents.py`, the two setups
+- `journal/`, decisions and why we made them
+- `run.py`, runs a question and traces it in Langfuse; answers also go to `results/runs.jsonl`
 
 ## How we work together
 

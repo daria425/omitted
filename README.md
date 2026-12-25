@@ -12,29 +12,27 @@ We compare two setups. The documents and questions are the same in both.
 
 ### Single agent
 
-One chatbot reads both documents itself, so nothing can get lost along the way. This shows how often the model notices a contradiction when it has seen both sides.
+The chatbot opens both documents itself and reads whatever it needs, word for word. This shows how often it notices a contradiction when nobody has summarised anything for it.
 
 ```mermaid
 flowchart TD
     Q["Customer question"] --> C["Chatbot"]
-    G["Support guide"] --> C
-    F["FAQ"] --> C
+    C <-->|"looks up / reads"| G["Support guide"]
+    C <-->|"looks up / reads"| F["FAQ"]
     C --> A["Answer to customer"]
 ```
 
 ### Multi-agent
 
-Two helpers read one document each and report back. The chatbot never sees the documents, only the two reports.
+The chatbot can't open the documents. It asks two specialists, who each look through one document and reply with a summary. The chatbot only sees the summaries.
 
 ```mermaid
 flowchart TD
-    Q["Customer question"] --> H1["Helper 1"]
-    Q --> H2["Helper 2"]
-    G["Support guide"] --> H1
-    F["FAQ"] --> H2
-    H1 -->|"report: a conflict can get lost here"| C["Chatbot"]
-    H2 -->|"report: or here"| C
-    Q --> C
+    Q["Customer question"] --> C["Chatbot"]
+    C <-->|"question / summary: a conflict can get lost here"| S1["Support guide specialist"]
+    C <-->|"question / summary: or here"| S2["FAQ specialist"]
+    S1 <-->|"looks up / reads"| G["Support guide"]
+    S2 <-->|"looks up / reads"| F["FAQ"]
     C --> A["Answer to customer"]
 ```
 
@@ -45,7 +43,7 @@ We try two kinds of report: an ordinary summary, and a list of every relevant ru
 | Single agent | Multi-agent | What it suggests |
 | --- | --- | --- |
 | Notices the conflict | Misses it | Splitting up the work caused the problem |
-| Misses it | Misses it | The model struggles to notice conflicts, even with both documents in front of it |
+| Misses it | Misses it | The model struggles to notice conflicts, even when it reads both sides itself |
 | Notices it | Notices it | The conflict survived the handoff |
 
 ## Progress
