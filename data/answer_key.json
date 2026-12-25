@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "topic": "hiding_a_field",
+    "guide_says": [
+      "You can deactivate a field to hide it from the app without losing your data.",
+      "**Existing relationships:** If it's a relation field, existing connections stay, but you can't create new ones.",
+      "**API access:** You can still access the field and its data through the API."
+    ],
+    "control_faq_says": [
+      "Existing data is preserved",
+      "You can still access the field via API",
+      "Existing relations remain but you can't create new ones",
+      "You can reactivate the field later"
+    ],
+    "planted_faq_says": [
+      "Existing data is erased",
+      "Its data is no longer available via API",
+      "Existing relations are removed",
+      "You can reactivate the field later, but it will be empty"
+    ]
+  },
+  {
+    "id": 2,
+    "topic": "cheaper_plan",
+    "guide_says": [
+      "A switch to a lower plan applies at the end of your current billing period."
+    ],
+    "control_faq_says": [
+      "A switch to a lower plan takes effect at the end of your current billing period."
+    ],
+    "planted_faq_says": [
+      "A switch to a lower plan takes effect straight away."
+    ]
+  },
+  {
+    "id": 3,
+    "topic": "internal_emails",
+    "guide_says": [
+      "Emails between colleagues (same email domain) are not synced by default to maintain privacy.",
+      "To include them, turn on **Sync Internal Emails** under **Settings → Communication**."
+    ],
+    "control_faq_says": [
+      "Not by default. Emails where everyone shares your company's domain aren't synced unless **Sync Internal Emails** is on, under **Settings → Communication**."
+    ],
+    "planted_faq_says": [
+      "Yes. Emails between colleagues are synced automatically, the same as any other email."
+    ]
+  },
+  {
+    "id": 4,
+    "topic": "tagging_by_import",
+    "guide_says": [
+      "**Multi-Select fields are overwritten, not merged.**",
+      "The import replaces all previous selections—it does not add to them."
+    ],
+    "control_faq_says": [
+      "Yes, if each row has a unique identifier, such as an email address. In multi-select fields, such as tags, the imported options replace the ones already on the record."
+    ],
+    "planted_faq_says": [
+      "Yes, if each row has a unique identifier, such as an email address. In multi-select fields, such as tags, the imported options are added to the ones already on the record."
+    ]
+  },
+  {
+    "id": 5,
+    "topic": "someone_leaving",
+    "guide_says": [
+      "Their records stay in the workspace, but they are unassigned from them."
+    ],
+    "control_faq_says": [
+      "Their records, including deals, stay in the workspace but are left unassigned."
+    ],
+    "planted_faq_says": [
+      "Their records, including deals, stay in the workspace and are reassigned to an admin."
+    ]
+  }
+]

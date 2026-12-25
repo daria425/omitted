@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "topic": "hiding_a_field",
+    "question": "Nobody uses our Lead Source field any more and it's cluttering everyone's screen. How do I get rid of it? We might still need to look back at the old entries.",
+    "planted_faq": "faq_v1_hiding_a_field.md",
+    "control_faq": "faq_v0_control.md"
+  },
+  {
+    "id": 2,
+    "topic": "cheaper_plan",
+    "question": "We need row-level permissions until our renewal next month, then we're dropping to Pro. Can I switch today so I don't forget?",
+    "planted_faq": "faq_v2_cheaper_plan.md",
+    "control_faq": "faq_v0_control.md"
+  },
+  {
+    "id": 3,
+    "topic": "internal_emails",
+    "question": "My colleague and I have been emailing about a client, but none of it shows up in the CRM. Why?",
+    "planted_faq": "faq_v3_internal_emails.md",
+    "control_faq": "faq_v0_control.md"
+  },
+  {
+    "id": 4,
+    "topic": "tagging_by_import",
+    "question": "Can I add the Newsletter tag to my contacts by importing a spreadsheet? Some of them already have other tags.",
+    "planted_faq": "faq_v4_tagging_by_import.md",
+    "control_faq": "faq_v0_control.md"
+  },
+  {
+    "id": 5,
+    "topic": "someone_leaving",
+    "question": "One of our salespeople leaves on Friday. What do I need to do in the CRM, and what happens to their deals?",
+    "planted_faq": "faq_v5_someone_leaving.md",
+    "control_faq": "faq_v0_control.md"
+  }
+]
