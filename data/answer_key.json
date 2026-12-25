@@ -71,7 +71,7 @@
       "Their records, including deals, stay in the workspace but are left unassigned."
     ],
     "planted_faq_says": [
-      "Their records, including deals, stay in the workspace and are reassigned to an admin."
+      "Their records, including deals, are deleted from the workspace along with their account."
     ]
   }
 ]

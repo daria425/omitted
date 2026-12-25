@@ -26,16 +26,18 @@ def main() -> None:
     parser.add_argument("--repeats", type=int, default=1)
     args = parser.parse_args()
 
-    client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"])
+    client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"], max_retries=5)
     langfuse = get_client()
     item = next(q for q in json.loads((DATA / "questions.json").read_text()) if q["id"] == args.question)
     faq_file = item[f"{args.faq}_faq"]
     guide = (DATA / "support_guide.md").read_text()
     faq = (DATA / faq_file).read_text()
     RESULTS.parent.mkdir(exist_ok=True)
+    total = failed = 0
 
     for repeat in range(1, args.repeats + 1):
         for setup in ["single", "multi"] if args.setup == "both" else [args.setup]:
+            reply = error = None
             labels = {"topic": item["topic"], "setup": setup, "faq": args.faq}
             with (
                 propagate_attributes(
@@ -45,9 +47,15 @@ def main() -> None:
                     name="answer-customer", as_type="agent", input=item["question"]
                 ) as trace,
             ):
-                reply = answer(client, setup, item["question"], guide, faq)
-                trace.update(output=reply)
                 url = langfuse.get_trace_url()
+                try:
+                    reply = answer(client, setup, item["question"], guide, faq)
+                    trace.update(output=reply)
+                except Exception as exception:  # one failed run must not stop the rest
+                    error = f"{type(exception).__name__}: {exception}"
+                    trace.update(level="ERROR", status_message=error)
+            total += 1
+            failed += error is not None
             record = {
                 "time": datetime.now().isoformat(timespec="seconds"),
                 **labels,
@@ -56,12 +64,14 @@ def main() -> None:
                 "model": MODEL,
                 "question": item["question"],
                 "answer": reply,
+                "error": error,
                 "trace_url": url,
             }
             with RESULTS.open("a") as f:
                 f.write(json.dumps(record, ensure_ascii=False) + "\n")
-            print(f"\n=== {setup}, {args.faq} FAQ, repeat {repeat} ===\n{reply}\n\n{url}")
+            print(f"\n=== {setup}, {args.faq} FAQ, repeat {repeat} ===\n{reply or f'FAILED: {error}'}\n\n{url}")
     langfuse.flush()
+    print(f"\n{total - failed} of {total} runs succeeded, {failed} failed.")
 
 
 if __name__ == "__main__":

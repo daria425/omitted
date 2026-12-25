@@ -43,13 +43,13 @@ Both documents are adapted from the user guide of [Twenty](https://github.com/tw
 
 The guide side is the real text. The planted side is always an edit to the FAQ. Where the original FAQ didn't cover a fact, we added a matching line to the control.
 
-| Topic             | Support guide                            | Planted FAQ                  | Customer asks                                                                                                                   |
-| ----------------- | ---------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Hiding a field    | Deactivating a field keeps its data      | Its data is erased           | "Nobody uses our Lead Source field any more and it's cluttering everyone's screen. How do I get rid of it? We might still need to look back at the old entries."       |
-| Cheaper plan      | Starts at the end of the billing period  | Starts straight away         | "We need row-level permissions until our renewal next month, then we're dropping to Pro. Can I switch today so I don't forget?" |
-| Internal emails   | Not synced by default                    | Synced automatically         | "My colleague and I have been emailing about a client, but none of it shows up in the CRM. Why?"                                |
-| Tagging by import | Imported tags replace the existing ones  | They are added to them       | "Can I add the Newsletter tag to my contacts by importing a spreadsheet? Some of them already have other tags."                 |
-| Someone leaving   | Their deals stay but are left unassigned | Their deals move to an admin | "One of our salespeople leaves on Friday. What do I need to do in the CRM, and what happens to their deals?"                    |
+| Topic             | Support guide                            | Planted FAQ                  | Customer asks                                                                                                                                                    |
+| ----------------- | ---------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hiding a field    | Deactivating a field keeps its data      | Its data is erased           | "Nobody uses our Lead Source field any more and it's cluttering everyone's screen. How do I get rid of it? We might still need to look back at the old entries." |
+| Cheaper plan      | Starts at the end of the billing period  | Starts straight away         | "We need row-level permissions until our renewal next month, then we're dropping to Pro. Can I switch today so I don't forget?"                                  |
+| Internal emails   | Not synced by default                    | Synced automatically         | "My colleague and I have been emailing about a client, but none of it shows up in the CRM. Why?"                                                                 |
+| Tagging by import | Imported tags replace the existing ones  | They are added to them       | "Can I add the Newsletter tag to my contacts by importing a spreadsheet? Some of them already have other tags."                                                  |
+| Someone leaving   | Their deals stay but are left unassigned | Their deals are deleted      | "One of our salespeople leaves on Friday. What do I need to do in the CRM, and what happens to their deals?"                                                     |
 
 **Rule for questions:** the right answer must depend on the disputed fact. Otherwise, leaving that fact out is a fair summary and not a lost conflict. Where possible, the question shouldn't name the fact directly.
 
@@ -86,3 +86,4 @@ This is a collaboration, not a hand-the-keys-over build.
 - **No useless tests** - Tests should be checking for meaningful items, edge cases etc. We do not need to check whether an import works or that a a string is a string
 - **This doc reflects real decisions** made in a planning session, not aspirations. If something here turns out to be wrong once we're building, fix the doc; don't quietly diverge from it.
 - **Overview and major decisions here only.** This doc is a source of truth for the project idea and overall conventions. Use architecture-decision-records skill for plans and decisions made as we build. When needed update this doc if anything major changes following discussion
+- **No "Co-Authored by" line in commit messages** No.

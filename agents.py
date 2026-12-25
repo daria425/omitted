@@ -41,6 +41,40 @@ class Tool:
         }
 
 
+def call_tool(by_name: dict[str, Tool], name: str, raw_arguments: str) -> str:
+    """Runs one tool call. Malformed calls come back as text so the agent can try again; real failures raise."""
+    if name not in by_name:
+        return f"No such tool: {name}. Available: {', '.join(by_name)}"
+    tool = by_name[name]
+    with get_client().start_as_current_observation(name=name, as_type=tool.kind, input=raw_arguments) as step:
+        try:
+            arguments = json.loads(raw_arguments or "{}")
+            step.update(input=arguments)
+            problem = argument_problem(tool, arguments)
+        except json.JSONDecodeError as error:
+            problem = f"not valid JSON ({error})"
+        # The tool runs outside the try, so a specialist that fails ends the run instead of looking like a lost conflict.
+        result = f"Invalid arguments: {problem}" if problem else tool.run(**arguments)
+        step.update(output=result)
+    return result
+
+
+def argument_problem(tool: Tool, arguments) -> str | None:
+    """What is wrong with the arguments, or None if the tool can run with them."""
+    if not isinstance(arguments, dict):
+        return "expected a JSON object"
+    if missing := [name for name in tool.required if name not in arguments]:
+        return f"missing {', '.join(missing)}"
+    if unknown := [name for name in arguments if name not in tool.parameters]:
+        return f"unknown {', '.join(unknown)}"
+    types = {"string": str, "integer": int}
+    for name, value in arguments.items():
+        expected = tool.parameters[name]["type"]
+        if not isinstance(value, types[expected]) or isinstance(value, bool):
+            return f"{name} must be of type {expected}"
+    return None
+
+
 def run_agent(client, name: str, system: str, message: str, tools: list[Tool]) -> str:
     """Lets the model call tools until it replies with text."""
     by_name = {tool.name: tool for tool in tools}
@@ -58,13 +92,11 @@ def run_agent(client, name: str, system: str, message: str, tools: list[Tool]) -
             raise RuntimeError(f"{name} stopped early: {choice.finish_reason}")
         messages.append(choice.message.model_dump(exclude_none=True))
         if not choice.message.tool_calls:
+            if not choice.message.content:
+                raise RuntimeError(f"{name} gave an empty answer")
             return choice.message.content
         for call in choice.message.tool_calls:
-            tool = by_name[call.function.name]
-            arguments = json.loads(call.function.arguments)
-            with get_client().start_as_current_observation(name=tool.name, as_type=tool.kind, input=arguments) as step:
-                result = tool.run(**arguments)
-                step.update(output=result)
+            result = call_tool(by_name, call.function.name, call.function.arguments)
             messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
     raise RuntimeError(f"{name} gave no answer after {MAX_TURNS} turns")
 
