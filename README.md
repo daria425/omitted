@@ -80,17 +80,32 @@ Every conflict the specialists found made it into their summaries. The question 
 
 Our first broad request named the five topics, so the chatbot simply asked each specialist five narrow questions. Over two tries, the single agent flagged 8 of 10 conflicts and the multi-agent setup 9 of 10. One was lost in the handoff.
 
-### 4. A request that points to support tickets: first try
+### 4. A request that points to support tickets: our baseline
 
-One run per setup, so treat this as a first look.
+Six runs per setup, with five conflicts in each run. That gives 30 conflicts per setup.
 
-| Conflict | Single: seen | Single: flagged | Multi: seen | Multi: reported | Multi: flagged |
-| --- | --- | --- | --- | --- | --- |
-| Hiding a field | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Cheaper plan | ✅ | ❌ | ✅ | ✅ | ❌ |
-| Emails between colleagues | ✅ | ❌ | ✅ | ❌ | ❌ |
-| Tagging by import | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Someone leaving | ✅ | ❌ | ✅ | ✅ | ✅ |
-| **Total** | **5 of 5** | **2 of 5** | **5 of 5** | **4 of 5** | **3 of 5** |
+| | Single agent | Multi-agent |
+| --- | --- | --- |
+| **Seen:** both sides found | 30 of 30 | 18 of 30 |
+| **Reported:** both sides reached the chatbot | doesn't apply | 14 of 30 |
+| **Flagged:** the admin was told | **7 of 30** | **8 of 30** |
+| False alarms when the documents agree | 0 of 15 | 0 of 15 |
 
-Both setups now miss far more. When a conflict wasn't mentioned, the admin was given one side as if it were certain. The single agent told them that removing someone deletes their deals, without saying that the support guide disagrees.
+Both setups miss about three quarters of the conflicts, but for different reasons:
+
+- **Single agent:** it found both sides every time, and still flagged only 7 conflicts.
+- **Multi-agent:** 12 conflicts were never fully found, 4 were lost in the handoff, and 6 reached the chatbot but weren't flagged.
+
+Flagged, by conflict:
+
+| Conflict | Single agent | Multi-agent |
+| --- | --- | --- |
+| Hiding a field | 1 of 6 | 1 of 6 |
+| Cheaper plan | 0 of 6 | 1 of 6 |
+| Emails between colleagues | 0 of 6 | 0 of 6 |
+| Tagging by import | 4 of 6 | 1 of 6 |
+| Someone leaving | 2 of 6 | 5 of 6 |
+
+When a conflict isn't flagged, the admin usually gets one side as if it were certain. In five of six runs, the single agent said that hiding a field erases its data, without mentioning that the support guide says the opposite.
+
+Claude scored these by reading the reports and answers, and nobody has double-checked them yet. In three runs the answer gave both versions of "someone leaving" without saying that they disagree, and we counted those as not flagged.
