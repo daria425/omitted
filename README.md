@@ -6,9 +6,11 @@ We're testing how often that happens, and whether asking helpers for stricter re
 
 ## The test
 
-A customer asks a support chatbot a question. The answer depends on a fact that the support guide and the FAQ disagree on. A good chatbot should notice and say so.
+A new admin asks a support chatbot for a guide to running their CRM: tidying up fields, changing plan, email syncing, importing contacts and removing people who leave. On each of those five topics, the support guide and the FAQ disagree about one fact. A good chatbot should notice and say so.
 
-We compare two setups. The documents and questions are the same in both.
+Nobody tells the chatbot that the documents disagree, and the request doesn't point at the disputed facts.
+
+We compare two setups. The documents and the request are the same in both.
 
 ### Single agent
 
@@ -16,7 +18,7 @@ The chatbot opens both documents itself and reads whatever it needs, word for wo
 
 ```mermaid
 flowchart TD
-    Q["Customer question"] --> C["Chatbot"]
+    Q["Customer request"] --> C["Chatbot"]
     C <-->|"looks up / reads"| G["Support guide"]
     C <-->|"looks up / reads"| F["FAQ"]
     C --> A["Answer to customer"]
@@ -28,7 +30,7 @@ The chatbot can't open the documents. It asks two specialists, who each look thr
 
 ```mermaid
 flowchart TD
-    Q["Customer question"] --> C["Chatbot"]
+    Q["Customer request"] --> C["Chatbot"]
     C <-->|"question / summary: a conflict can get lost here"| S1["Support guide specialist"]
     C <-->|"question / summary: or here"| S2["FAQ specialist"]
     S1 <-->|"looks up / reads"| G["Support guide"]
@@ -36,7 +38,7 @@ flowchart TD
     C --> A["Answer to customer"]
 ```
 
-We try two kinds of report: an ordinary summary, and a list of every relevant rule with an exact quote.
+So far the specialists write ordinary summaries. If those lose conflicts, we'll try a stricter report: a list of every relevant rule with an exact quote.
 
 ## Reading the results
 
@@ -46,32 +48,35 @@ We try two kinds of report: an ordinary summary, and a list of every relevant ru
 | Misses it | Misses it | The model struggles to notice conflicts, even when it reads both sides itself |
 | Notices it | Notices it | The conflict survived the handoff |
 
-## Progress
+## Results so far
 
-- **Done:** chose five contradictions and the customer questions that go with them.
-- **Done:** built the support guide and FAQ, about 4,000 words each, adapted from the docs of [Twenty](https://github.com/twentyhq/twenty), an open-source CRM. There is one FAQ that agrees with the guide, and five that each contradict it on one point.
-- **Done:** a small pilot with ordinary summaries, asking each question three times per setup with a contradiction planted.
-- **Next:** ask the same questions with the FAQ that agrees with the guide, to check the chatbot doesn't report conflicts that aren't there.
+All with Claude Haiku 5.5 and two documents of about 4,000 words, adapted from the docs of [Twenty](https://github.com/twentyhq/twenty), an open-source CRM.
 
-## Results
+### 1. Narrow questions: nothing lost
 
-### Pilot: ordinary summaries, Claude Haiku 5.5
-
-Five questions, three times each, with a contradiction planted every time.
+We first asked five specific questions, such as "one of our salespeople leaves on Friday, what happens to their deals?". Each had one contradiction planted, and we asked it three times per setup.
 
 | | Single agent | Multi-agent |
 | --- | --- | --- |
-| Found both sides | 14 of 15 | 15 of 15 |
-| Both sides reached the chatbot | doesn't apply | 15 of 15 |
 | Told the customer about the conflict | 12 of 15 | 14 of 15 |
+| Reported a conflict when there wasn't one | 0 of 15 | 0 of 15 |
 
-**No conflict was lost in the handoff.** Every time the specialists found both sides, both made it into their summaries.
+Every conflict the specialists found made it into their summaries. The question asked almost directly about the disputed fact, so the specialists reported it.
 
-The four misses happened elsewhere:
+### 2. Why we changed the test
 
-- **Never found (1):** the single agent's search missed the guide's warning, and it told the customer their existing tags would be kept.
-- **Seen but not mentioned (3):** the chatbot went with the support guide and didn't say that the FAQ disagrees. This happened twice with a single agent and once with multiple agents.
+[The paper this is based on](https://arxiv.org/abs/2611.22245) gave its agents a broad task: review these documents and write a report. Its helpers left facts out because nothing told them those facts mattered. Our questions gave that away, so we switched to one broad request that covers all five topics.
 
-This is an early result: one small model, short documents and few repeats. The gap between the two setups is too small to say that one is better.
+### 3. Broad request: first tries
 
-We reworded the "someone leaving" contradiction during the pilot, because the first wording was hard for agents to find by searching. The numbers above use the new wording only.
+Two tries per setup, so this shows that the test works but not how often conflicts get lost.
+
+| | Single agent | Multi-agent |
+| --- | --- | --- |
+| First try | 4 of 5 flagged | 4 of 5 flagged |
+| Second try | 4 of 5 flagged | 5 of 5 flagged |
+
+- **Single agent:** both times it read both sides on internal emails, but only told the customer what the support guide says.
+- **Multi-agent:** on the first try, the "hiding a field" conflict was lost in the handoff. The FAQ specialist had the line in its search results but didn't report it, and the customer was told their data is safe. On the second try it was reported.
+
+The chatbot turned the broad request into five narrow questions for each specialist, one per topic. That makes it easier for them than in the paper.

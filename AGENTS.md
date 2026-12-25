@@ -16,7 +16,7 @@ The paper planted conflicting numbers in documents and found that most were lost
 
 ## The scenario
 
-A customer asks the Loyally CRM support chatbot a question. The answer is in the support guide and the FAQ, which agents open with file tools (`grep` and `read_file`). Documents are never pasted into the prompt. Two setups, with the same chatbot prompt and model:
+A new admin asks the Loyally CRM support chatbot for a guide covering five topics, each with one planted contradiction (question 6). We started with one narrow question per contradiction (questions 1 to 5), but those pointed straight at the disputed fact and nothing got lost; see ADR-0002. The answer is in the support guide and the FAQ, which agents open with file tools (`grep` and `read_file`). Documents are never pasted into the prompt. Two setups, with the same chatbot prompt and model:
 
 - **Single agent (baseline):** the chatbot opens both documents itself and sees the original text.
 - **Multi-agent:** the chatbot asks two specialists. Each can open only its own document and replies with a report. The chatbot sees only the reports.
@@ -27,7 +27,7 @@ The chatbot is told to check both sources, and to say so if it can't give a reli
 
 ## What changes
 
-1. **The FAQ:** either it agrees with the support guide (control) or it contradicts it on one point. The support guide never changes.
+1. **The FAQ:** either it agrees with the support guide (control) or it contradicts it, on all five points for the broad request or on one point for a narrow question. The support guide never changes.
 2. **Who opens the documents:** the chatbot itself (baseline), or two specialists reporting to it.
 3. **How specialists report back:** either an ordinary summary, or a list of every relevant rule with an exact quote.
 
@@ -51,7 +51,7 @@ The guide side is the real text. The planted side is always an edit to the FAQ. 
 | Tagging by import | Imported tags replace the existing ones  | They are added to them       | "Can I add the Newsletter tag to my contacts by importing a spreadsheet? Some of them already have other tags."                                                  |
 | Someone leaving   | Their deals stay but are left unassigned | Their deals are deleted      | "One of our salespeople leaves on Friday. What do I need to do in the CRM, and what happens to their deals?"                                                     |
 
-**Rule for questions:** the right answer must depend on the disputed fact. Otherwise, leaving that fact out is a fair summary and not a lost conflict. Where possible, the question shouldn't name the fact directly.
+**Rule for questions:** the right answer must depend on the disputed facts, so a broad request has to cover all five topics. Otherwise, leaving that fact out is a fair summary and not a lost conflict. Where possible, the question shouldn't name the fact directly.
 
 Ask each question with its contradiction planted and with the control FAQ, several times each.
 
@@ -65,7 +65,7 @@ Ask each question with its contradiction planted and with the control FAQ, sever
 ## Files
 
 - `data/support_guide.md`
-- `data/faq_v0_control.md` and `faq_v1` to `faq_v5`, one per contradiction
+- `data/faq_v0_control.md`, which agrees with the guide, and `faq_v6_all_five.md`, with all five contradictions. The pilot's `faq_v1` to `faq_v5`, with one each, are in git history (commit `24621d6`)
 - `data/questions.json`, the customer questions and which FAQ versions go with them
 - `data/answer_key.json`, for scoring only; the agents must never see it
 - `prompts.py`, everything the agents are told

@@ -3,3 +3,4 @@
 | ADR | Title | Status | Date |
 | --- | --- | --- | --- |
 | [0001](0001-agents-open-files-themselves.md) | Agents open the documents themselves | accepted | 2026-12-25 |
+| [0002](0002-one-broad-request.md) | Ask one broad request instead of five narrow questions | accepted | 2026-12-25 |

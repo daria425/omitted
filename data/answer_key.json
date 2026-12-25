@@ -73,5 +73,10 @@
     "planted_faq_says": [
       "Their records, including deals, are deleted from the workspace along with their account, so reassign any deals first."
     ]
+  },
+  {
+    "id": 6,
+    "topic": "admin_guide",
+    "covers": [1, 2, 3, 4, 5]
   }
 ]

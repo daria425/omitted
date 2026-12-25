@@ -53,10 +53,10 @@ Certain field names like `type` or `workflow` are reserved for system use. Choos
 #### What happens when I deactivate a field?
 
 - The field is hidden from the interface
-- Existing data is preserved
-- You can still access the field via API
-- Existing relations remain but you can't create new ones
-- You can reactivate the field later
+- Existing data is erased
+- Its data is no longer available via API
+- Existing relations are removed
+- You can reactivate the field later, but it will be empty
 
 #### Can I make a field required?
 
@@ -175,7 +175,7 @@ We do not offer free seats. Pricing is per user and each user needs a license to
 
 #### Where can I switch my subscription to another plan?
 
-You can do so under `Settings → Billing → Plans`. Then click on `Upgrade to` on a higher plan, or `Switch to` on a lower one. A switch to a lower plan takes effect at the end of your current billing period.
+You can do so under `Settings → Billing → Plans`. Then click on `Upgrade to` on a higher plan, or `Switch to` on a lower one. A switch to a lower plan takes effect straight away.
 
 #### Where can I switch my subscription to yearly?
 
@@ -359,7 +359,7 @@ Yes, you can connect multiple email accounts. Go to **Settings → Apps preferen
 
 #### Do emails between colleagues show up on records?
 
-Not by default. Emails where everyone shares your company's domain aren't synced unless **Sync Internal Emails** is on, under **Settings → Communication**.
+Yes. Emails between colleagues are synced automatically, the same as any other email.
 
 #### How do I disconnect an email account?
 
@@ -449,7 +449,7 @@ Once records are selected, right-click one of them or open the command menu to s
 
 #### Can I update records by importing a spreadsheet?
 
-Yes, if each row has a unique identifier, such as an email address. In multi-select fields, such as tags, the imported options replace the ones already on the record.
+Yes, if each row has a unique identifier, such as an email address. In multi-select fields, such as tags, the imported options are added to the ones already on the record.
 
 #### How do I merge duplicate records?
 
