@@ -80,7 +80,7 @@ Score every conflict in every run on three steps. It drops out at the first one 
 ## Files
 
 - `data/support_guide.md`
-- `data/faq_v0_control.md`, which agrees with the guide, and `faq_v6_all_five.md`, with all five contradictions. The pilot's `faq_v1` to `faq_v5`, with one each, are in git history (commit `24621d6`)
+- `data/faq_v0_control.md`, which agrees with the guide, and `faq_v6_all_five.md`, with all five contradictions. The pilot's `faq_v1` to `faq_v5`, with one each, are in git history (commit `4a95a92`)
 - `data/questions.json`, the request and which FAQ versions go with it
 - `data/tickets.json`, the support tickets
 - `data/contradictions.json`, both sides of each contradiction by category, for scoring only; the agents must never see it

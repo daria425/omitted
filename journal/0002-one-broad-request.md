@@ -39,4 +39,4 @@ Use one broad request, a guide for a new admin, that covers all five topics. Pla
 
 ### Risks
 
-- An agent that spots one conflict may start looking for others. The narrow questions, their FAQ files and their results are in git history (commit `c69a749`) as a comparison.
+- An agent that spots one conflict may start looking for others. The narrow questions, their FAQ files and their results are in git history (commit `8ed67ff`) as a comparison.

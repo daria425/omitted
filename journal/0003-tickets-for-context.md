@@ -18,7 +18,7 @@ The request names no topics and points to recent support tickets instead. Fiftee
 
 - **Pros**: the chatbot can't forward each ticket as a narrow question
 - **Cons**: changes two things at once compared with the single agent. It also adds a summary step that has nothing to do with the conflicts
-- **Why not**: we built this first and ran it 9 times, then removed it. Those results are in commit `aafac92` (planted: 18 of 30 seen, 14 reported, 8 flagged)
+- **Why not**: we built this first and ran it 9 times, then removed it. Those results are in commit `a2b11d9` (planted: 18 of 30 seen, 14 reported, 8 flagged)
 
 ### Only the five linked tickets
 
