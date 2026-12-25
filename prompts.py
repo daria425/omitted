@@ -13,6 +13,9 @@ SPECIALIST = (
     "Search the {document} and reply with a summary of what it says that helps answer the question."
 )
 
-GREP_TOOL = "Find the lines in a file that match a pattern (regular expression, case-insensitive). Files: {files}."
+GREP_TOOL = (
+    "Find the lines in a file that match a pattern (regular expression, case-insensitive). "
+    "Set context to also show that many lines before and after each match, like grep -C. Files: {files}."
+)
 READ_TOOL = "Read a file, in full or between two line numbers. Files: {files}."
 ASK_TOOL = "Ask the {document} specialist a question. They search the {document} and reply with what it says."

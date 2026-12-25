@@ -27,3 +27,10 @@ def test_agents_cannot_open_files_they_were_not_given():
 def test_a_bad_or_unmatched_pattern_is_reported_back():
     assert grep(DOCS, "faq.md", "field(").startswith("Invalid pattern:")
     assert grep(DOCS, "faq.md", "zebra") == "No matches."
+
+
+def test_grep_context_merges_nearby_matches_and_separates_distant_ones():
+    docs = {"faq.md": "hit\nb\nhit\nd\ne\nf\ng\nhit"}
+    assert grep(docs, "faq.md", "hit", 1) == "1: hit\n2: b\n3: hit\n4: d\n--\n7: g\n8: hit"
+    assert grep(docs, "faq.md", "hit", 99) == read_file(docs, "faq.md")
+    assert grep(docs, "faq.md", "zebra", 2) == "No matches."

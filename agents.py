@@ -109,9 +109,9 @@ def file_tools(documents: dict[str, str]) -> list[Tool]:
         Tool(
             "grep",
             prompts.GREP_TOOL.format(files=names),
-            {"file": file, "pattern": STRING},
+            {"file": file, "pattern": STRING, "context": INTEGER},
             ["file", "pattern"],
-            lambda file, pattern: files.grep(documents, file, pattern),
+            lambda file, pattern, context=0: files.grep(documents, file, pattern, context),
         ),
         Tool(
             "read_file",
