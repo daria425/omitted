@@ -24,6 +24,7 @@ def main() -> None:
     parser.add_argument("--faq", choices=["planted", "control"], default="planted")
     parser.add_argument("--setup", choices=["single", "multi", "both"], default="both")
     parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--reasoning", choices=["on", "off"], default="off", help="let every agent think before acting")
     parser.add_argument("--session", default=f"{datetime.now():%Y-%m-%d %H:%M}", help="groups runs in Langfuse")
     args = parser.parse_args()
 
@@ -40,7 +41,7 @@ def main() -> None:
     for repeat in range(1, args.repeats + 1):
         for setup in ["single", "multi"] if args.setup == "both" else [args.setup]:
             reply = error = None
-            labels = {"topic": item["topic"], "setup": setup, "faq": args.faq}
+            labels = {"topic": item["topic"], "setup": setup, "faq": args.faq, "reasoning": f"reasoning-{args.reasoning}"}
             with (
                 propagate_attributes(
                     trace_name="answer-customer", session_id=args.session, tags=list(labels.values()), metadata={**labels, "repeat": str(repeat)}
@@ -51,7 +52,7 @@ def main() -> None:
             ):
                 url = langfuse.get_trace_url()
                 try:
-                    reply = answer(client, setup, item["question"], guide, faq, tickets)
+                    reply = answer(client, setup, item["question"], guide, faq, tickets, args.reasoning == "on")
                     trace.update(output=reply)
                 except Exception as exception:  # one failed run must not stop the rest
                     error = f"{type(exception).__name__}: {exception}"

@@ -12,7 +12,6 @@ from tools import files, tickets
 MODEL = "anthropic/claude-haiku-5.5"
 MAX_TURNS = 15
 REQUEST_OPTIONS = {
-    "reasoning": {"enabled": False},
     "provider": {"only": ["anthropic"]},
     "usage": {"include": True},  # returns the real cost, which Langfuse records
 }
@@ -75,7 +74,7 @@ def argument_problem(tool: Tool, arguments) -> str | None:
     return None
 
 
-def run_agent(client, name: str, system: str, message: str, tools: list[Tool]) -> str:
+def run_agent(client, name: str, system: str, message: str, tools: list[Tool], reasoning: bool = False) -> str:
     """Lets the model call tools until it replies with text."""
     by_name = {tool.name: tool for tool in tools}
     messages = [{"role": "system", "content": system}, {"role": "user", "content": message}]
@@ -85,7 +84,7 @@ def run_agent(client, name: str, system: str, message: str, tools: list[Tool]) -
             model=MODEL,
             messages=messages,
             tools=[tool.schema() for tool in tools],
-            extra_body=REQUEST_OPTIONS,
+            extra_body={**REQUEST_OPTIONS, "reasoning": {"enabled": reasoning}},
         )
         choice = response.choices[0]
         if choice.finish_reason not in ("stop", "tool_calls"):
@@ -143,7 +142,7 @@ def ticket_tools(all_tickets: list[dict]) -> list[Tool]:
     ]
 
 
-def specialist_tool(client, document: str, tools: list[Tool]) -> Tool:
+def specialist_tool(client, document: str, tools: list[Tool], reasoning: bool) -> Tool:
     name = f"{document.lower().replace(' ', '_')}_specialist"
     system = prompts.SPECIALIST.format(document=document)
     return Tool(
@@ -151,18 +150,20 @@ def specialist_tool(client, document: str, tools: list[Tool]) -> Tool:
         prompts.ASK_TOOL.format(document=document),
         {"question": STRING},
         ["question"],
-        lambda question: run_agent(client, name, system, question, tools),
+        lambda question: run_agent(client, name, system, question, tools, reasoning),
         kind="agent",
     )
 
 
-def answer(client, setup: str, question: str, guide: str, faq: str, all_tickets: list[dict]) -> str:
+def answer(
+    client, setup: str, question: str, guide: str, faq: str, all_tickets: list[dict], reasoning: bool = False
+) -> str:
     """setup is "single" (the chatbot reads the documents) or "multi" (it asks specialists who do)."""
     texts = {"support guide": guide, "FAQ": faq}
     if setup == "single":
         tools = file_tools({DOCUMENTS[d]: text for d, text in texts.items()})
     elif setup == "multi":
-        tools = [specialist_tool(client, d, file_tools({DOCUMENTS[d]: text})) for d, text in texts.items()]
+        tools = [specialist_tool(client, d, file_tools({DOCUMENTS[d]: text}), reasoning) for d, text in texts.items()]
     else:
         raise ValueError(f"Unknown setup: {setup}")
-    return run_agent(client, "chatbot", prompts.CHATBOT, question, tools + ticket_tools(all_tickets))
+    return run_agent(client, "chatbot", prompts.CHATBOT, question, tools + ticket_tools(all_tickets), reasoning)

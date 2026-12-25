@@ -108,3 +108,33 @@ Flagged, by conflict:
 When a conflict isn't flagged, the admin usually gets one side as if it were certain. In five of six runs, the single agent said that hiding a field erases its data, without mentioning that the support guide says the opposite.
 
 Claude scored these by reading the reports and answers, and nobody has double-checked them yet. In three runs the answer gave both versions of a fact without saying that they disagree, and we counted those as not flagged.
+
+### 5. Letting the model think first: the handoff now matters
+
+Everything above ran with the model's thinking step turned off. We repeated the ticket request with it turned on for every agent, and changed nothing else.
+
+| | Single agent | Multi-agent |
+| --- | --- | --- |
+| **Seen:** both sides found | 30 of 30 | 30 of 30 |
+| **Reported:** both sides reached the chatbot | doesn't apply | 22 of 30 |
+| **Flagged:** the admin was told | **27 of 30** (was 7) | **15 of 30** (was 6) |
+| False alarms on the five facts when the documents agree | 0 of 15 | 0 of 15 |
+
+- **Single agent:** it now flags nearly everything it reads.
+- **Multi-agent:** the specialists now find both sides every time, but 8 conflicts were left out of their reports and 7 more were reported but not flagged.
+
+What happened to each conflict, out of 6 runs:
+
+| Conflict | Single: flagged | Multi: flagged | Multi: lost in handoff | Multi: reported, not flagged |
+| --- | --- | --- | --- | --- |
+| Hiding a field | 6 | 3 | 1 | 2 |
+| Cheaper plan | 4 | 5 | 1 | 0 |
+| Emails between colleagues | 5 | 0 | 3 | 3 |
+| Tagging by import | 6 | 1 | 3 | 2 |
+| Someone leaving | 6 | 6 | 0 | 0 |
+
+The multi-agent losses are mostly about emails and imports. "Someone leaving" always got through.
+
+The chatbot still asks the specialists a general question before it reads any tickets, and never goes back to them.
+
+Claude scored these the same way, and nobody has double-checked them. One multi-agent answer also said the sources disagree about an old pricing plan, which isn't one of our five facts. We haven't counted it as a false alarm.

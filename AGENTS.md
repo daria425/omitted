@@ -90,6 +90,8 @@ Score every conflict in every run on three steps. It drops out at the first one 
 - `agents.py`, the two setups
 - `journal/`, decisions and why we made them
 - `run.py`, runs a question and traces it in Langfuse; answers also go to `results/runs.jsonl`
+- `results/scores.jsonl`, what happened to each conflict in each run, scored by reading
+- `push_scores.py`, sends those to Langfuse as one score per category, so runs can be filtered by them
 
 ## How we work together
 
