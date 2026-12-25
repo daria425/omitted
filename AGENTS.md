@@ -20,8 +20,10 @@ A new admin asks the Loyally CRM support chatbot for a guide to looking after th
 
 The rules are in the support guide and the FAQ, which agents open with file tools (`grep` and `read_file`). The tickets are in a helpdesk, which agents use through `search_tickets` (subjects only) and `get_ticket` (one full ticket). Nothing is pasted into the prompt. Two setups, with the same chatbot prompt and model:
 
-- **Single agent (baseline):** the chatbot has all four tools and sees the original text.
-- **Multi-agent:** the chatbot asks three specialists: support guide, FAQ and support tickets. Each can open only its own source and replies with a report. The chatbot sees only the reports.
+- **Single agent (baseline):** the chatbot opens both documents itself and sees the original text.
+- **Multi-agent:** the chatbot asks two specialists, one for the support guide and one for the FAQ. Each can open only its own document and replies with a report. The chatbot sees only the reports.
+
+In both setups the chatbot reads the tickets itself, so the only difference is who opens the documents.
 
 The baseline separates conflicts lost in the handoff from conflicts the model saw but didn't mention.
 

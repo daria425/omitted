@@ -29,7 +29,7 @@ flowchart TD
 
 ### Multi-agent
 
-The chatbot can't open anything itself. It asks three specialists, who each look through one source and reply with a summary. The chatbot only sees the summaries.
+The chatbot reads the tickets itself but can't open the documents. It asks two specialists, who each look through one document and reply with a summary. The chatbot only sees the summaries.
 
 ```mermaid
 flowchart TD
@@ -38,8 +38,7 @@ flowchart TD
     C <-->|"question / summary: or here"| S2["FAQ specialist"]
     S1 <-->|"looks up / reads"| G["Support guide"]
     S2 <-->|"looks up / reads"| F["FAQ"]
-    C <-->|"question / summary"| S3["Support tickets specialist"]
-    S3 <-->|"looks up / reads"| T["Support tickets"]
+    C <-->|"looks up / reads"| T["Support tickets"]
     C --> A["Answer to customer"]
 ```
 
@@ -86,26 +85,26 @@ Six runs per setup, with five conflicts in each run. That gives 30 conflicts per
 
 | | Single agent | Multi-agent |
 | --- | --- | --- |
-| **Seen:** both sides found | 30 of 30 | 18 of 30 |
+| **Seen:** both sides found | 30 of 30 | 16 of 30 |
 | **Reported:** both sides reached the chatbot | doesn't apply | 14 of 30 |
-| **Flagged:** the admin was told | **7 of 30** | **8 of 30** |
+| **Flagged:** the admin was told | **7 of 30** | **6 of 30** |
 | False alarms when the documents agree | 0 of 15 | 0 of 15 |
 
-Both setups miss about three quarters of the conflicts, but for different reasons:
+Both setups miss more than three quarters of the conflicts, but for different reasons:
 
 - **Single agent:** it found both sides every time, and still flagged only 7 conflicts.
-- **Multi-agent:** 12 conflicts were never fully found, 4 were lost in the handoff, and 6 reached the chatbot but weren't flagged.
+- **Multi-agent:** 14 conflicts were never fully found, 2 were lost in the handoff, and 8 reached the chatbot but weren't flagged. The chatbot asked both specialists a general question about admin work before it had read any tickets, so they didn't know what to look for.
 
 Flagged, by conflict:
 
 | Conflict | Single agent | Multi-agent |
 | --- | --- | --- |
-| Hiding a field | 1 of 6 | 1 of 6 |
+| Hiding a field | 1 of 6 | 0 of 6 |
 | Cheaper plan | 0 of 6 | 1 of 6 |
 | Emails between colleagues | 0 of 6 | 0 of 6 |
-| Tagging by import | 4 of 6 | 1 of 6 |
+| Tagging by import | 4 of 6 | 0 of 6 |
 | Someone leaving | 2 of 6 | 5 of 6 |
 
 When a conflict isn't flagged, the admin usually gets one side as if it were certain. In five of six runs, the single agent said that hiding a field erases its data, without mentioning that the support guide says the opposite.
 
-Claude scored these by reading the reports and answers, and nobody has double-checked them yet. In three runs the answer gave both versions of "someone leaving" without saying that they disagree, and we counted those as not flagged.
+Claude scored these by reading the reports and answers, and nobody has double-checked them yet. In three runs the answer gave both versions of a fact without saying that they disagree, and we counted those as not flagged.

@@ -24,6 +24,7 @@ def main() -> None:
     parser.add_argument("--faq", choices=["planted", "control"], default="planted")
     parser.add_argument("--setup", choices=["single", "multi", "both"], default="both")
     parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--session", default=f"{datetime.now():%Y-%m-%d %H:%M}", help="groups runs in Langfuse")
     args = parser.parse_args()
 
     client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"], max_retries=5)
@@ -42,7 +43,7 @@ def main() -> None:
             labels = {"topic": item["topic"], "setup": setup, "faq": args.faq}
             with (
                 propagate_attributes(
-                    trace_name="answer-customer", tags=list(labels.values()), metadata={**labels, "repeat": str(repeat)}
+                    trace_name="answer-customer", session_id=args.session, tags=list(labels.values()), metadata={**labels, "repeat": str(repeat)}
                 ),
                 langfuse.start_as_current_observation(
                     name="answer-customer", as_type="agent", input=item["question"]
@@ -59,6 +60,7 @@ def main() -> None:
             failed += error is not None
             record = {
                 "time": datetime.now().isoformat(timespec="seconds"),
+                "session": args.session,
                 **labels,
                 "faq_file": faq_file,
                 "repeat": repeat,

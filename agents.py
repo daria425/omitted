@@ -157,13 +157,12 @@ def specialist_tool(client, document: str, tools: list[Tool]) -> Tool:
 
 
 def answer(client, setup: str, question: str, guide: str, faq: str, all_tickets: list[dict]) -> str:
-    """setup is "single" (the chatbot looks everything up) or "multi" (it asks specialists who do)."""
+    """setup is "single" (the chatbot reads the documents) or "multi" (it asks specialists who do)."""
     texts = {"support guide": guide, "FAQ": faq}
     if setup == "single":
-        tools = file_tools({DOCUMENTS[d]: text for d, text in texts.items()}) + ticket_tools(all_tickets)
+        tools = file_tools({DOCUMENTS[d]: text for d, text in texts.items()})
     elif setup == "multi":
         tools = [specialist_tool(client, d, file_tools({DOCUMENTS[d]: text})) for d, text in texts.items()]
-        tools.append(specialist_tool(client, "support tickets", ticket_tools(all_tickets)))
     else:
         raise ValueError(f"Unknown setup: {setup}")
-    return run_agent(client, "chatbot", prompts.CHATBOT, question, tools)
+    return run_agent(client, "chatbot", prompts.CHATBOT, question, tools + ticket_tools(all_tickets))

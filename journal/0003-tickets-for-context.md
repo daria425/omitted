@@ -10,15 +10,15 @@ The first broad request (ADR-0002) listed the five topics. The chatbot turned it
 
 ## Decision
 
-The request names no topics and points to recent support tickets instead. Fifteen tickets sit in a helpdesk with two tools: search (subjects only) and open one ticket. Five tickets link to a contradiction by category and ten are about other things. In the multi-agent setup a third specialist reads the tickets.
+The request names no topics and points to recent support tickets instead. Fifteen tickets sit in a helpdesk with two tools: search (subjects only) and open one ticket. Five tickets link to a contradiction by category and ten are about other things. The chatbot reads the tickets itself in both setups, so the only difference between them is who opens the documents.
 
 ## Alternatives Considered
 
-### Let the multi-agent chatbot read the tickets itself
+### A third specialist that reads the tickets
 
-- **Pros**: one specialist fewer
-- **Cons**: it could forward each ticket as a narrow question
-- **Why not**: that is the problem we are trying to remove
+- **Pros**: the chatbot can't forward each ticket as a narrow question
+- **Cons**: changes two things at once compared with the single agent. It also adds a summary step that has nothing to do with the conflicts
+- **Why not**: we built this first and ran it 9 times, then removed it. Those results are in commit `aafac92` (planted: 18 of 30 seen, 14 reported, 8 flagged)
 
 ### Only the five linked tickets
 
@@ -36,7 +36,9 @@ The request names no topics and points to recent support tickets instead. Fiftee
 ### Negative
 
 - The answer may skip a topic, which has to be counted separately
+- The tickets don't shape the questions yet. In all 9 runs after we removed the tickets specialist, the multi-agent chatbot asked both document specialists a general question first and read the tickets afterwards. It never went back to them
 
 ### Risks
 
 - Agents see subjects first and may never open a ticket
+- The chatbot may turn tickets into narrow questions, which loses fewer conflicts. A real system would do the same, so we measure it
