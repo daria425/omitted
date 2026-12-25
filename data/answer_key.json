@@ -68,10 +68,10 @@
       "Their records stay in the workspace, but they are unassigned from them."
     ],
     "control_faq_says": [
-      "Their records, including deals, stay in the workspace but are left unassigned."
+      "Their records, including deals, stay in the workspace but are left unassigned, so reassign any deals first."
     ],
     "planted_faq_says": [
-      "Their records, including deals, are deleted from the workspace along with their account."
+      "Their records, including deals, are deleted from the workspace along with their account, so reassign any deals first."
     ]
   }
 ]

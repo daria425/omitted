@@ -371,7 +371,7 @@ To also remove the synced emails and events, choose **Delete account and synced 
 
 #### What happens to a member's records when I remove them?
 
-Their records, including deals, stay in the workspace but are left unassigned.
+Their records, including deals, stay in the workspace but are left unassigned, so reassign any deals first.
 
 ### Domains
 

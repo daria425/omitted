@@ -50,8 +50,28 @@ We try two kinds of report: an ordinary summary, and a list of every relevant ru
 
 - **Done:** chose five contradictions and the customer questions that go with them.
 - **Done:** built the support guide and FAQ, about 4,000 words each, adapted from the docs of [Twenty](https://github.com/twentyhq/twenty), an open-source CRM. There is one FAQ that agrees with the guide, and five that each contradict it on one point.
-- **Next:** a small pilot to see whether conflicts get lost at all.
+- **Done:** a small pilot with ordinary summaries, asking each question three times per setup with a contradiction planted.
+- **Next:** ask the same questions with the FAQ that agrees with the guide, to check the chatbot doesn't report conflicts that aren't there.
 
 ## Results
 
-None yet.
+### Pilot: ordinary summaries, Claude Haiku 5.5
+
+Five questions, three times each, with a contradiction planted every time.
+
+| | Single agent | Multi-agent |
+| --- | --- | --- |
+| Found both sides | 14 of 15 | 15 of 15 |
+| Both sides reached the chatbot | doesn't apply | 15 of 15 |
+| Told the customer about the conflict | 12 of 15 | 14 of 15 |
+
+**No conflict was lost in the handoff.** Every time the specialists found both sides, both made it into their summaries.
+
+The four misses happened elsewhere:
+
+- **Never found (1):** the single agent's search missed the guide's warning, and it told the customer their existing tags would be kept.
+- **Seen but not mentioned (3):** the chatbot went with the support guide and didn't say that the FAQ disagrees. This happened twice with a single agent and once with multiple agents.
+
+This is an early result: one small model, short documents and few repeats. The gap between the two setups is too small to say that one is better.
+
+We reworded the "someone leaving" contradiction during the pilot, because the first wording was hard for agents to find by searching. The numbers above use the new wording only.
