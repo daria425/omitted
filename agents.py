@@ -6,8 +6,8 @@ from dataclasses import dataclass
 
 from langfuse import get_client
 
-import files
 import prompts
+from tools import files, tickets
 
 MODEL = "anthropic/claude-haiku-5.5"
 MAX_TURNS = 15
@@ -123,7 +123,27 @@ def file_tools(documents: dict[str, str]) -> list[Tool]:
     ]
 
 
-def specialist_tool(client, document: str, file: str, text: str) -> Tool:
+def ticket_tools(all_tickets: list[dict]) -> list[Tool]:
+    """search_tickets and get_ticket, like a helpdesk: subjects first, then one ticket at a time."""
+    return [
+        Tool(
+            "search_tickets",
+            prompts.SEARCH_TICKETS_TOOL,
+            {"query": STRING},
+            [],
+            lambda query="": tickets.search_tickets(all_tickets, query),
+        ),
+        Tool(
+            "get_ticket",
+            prompts.GET_TICKET_TOOL,
+            {"id": INTEGER},
+            ["id"],
+            lambda id: tickets.get_ticket(all_tickets, id),
+        ),
+    ]
+
+
+def specialist_tool(client, document: str, tools: list[Tool]) -> Tool:
     name = f"{document.lower().replace(' ', '_')}_specialist"
     system = prompts.SPECIALIST.format(document=document)
     return Tool(
@@ -131,18 +151,19 @@ def specialist_tool(client, document: str, file: str, text: str) -> Tool:
         prompts.ASK_TOOL.format(document=document),
         {"question": STRING},
         ["question"],
-        lambda question: run_agent(client, name, system, question, file_tools({file: text})),
+        lambda question: run_agent(client, name, system, question, tools),
         kind="agent",
     )
 
 
-def answer(client, setup: str, question: str, guide: str, faq: str) -> str:
-    """setup is "single" (the chatbot reads the files) or "multi" (it asks specialists who read them)."""
+def answer(client, setup: str, question: str, guide: str, faq: str, all_tickets: list[dict]) -> str:
+    """setup is "single" (the chatbot looks everything up) or "multi" (it asks specialists who do)."""
     texts = {"support guide": guide, "FAQ": faq}
     if setup == "single":
-        tools = file_tools({DOCUMENTS[d]: text for d, text in texts.items()})
+        tools = file_tools({DOCUMENTS[d]: text for d, text in texts.items()}) + ticket_tools(all_tickets)
     elif setup == "multi":
-        tools = [specialist_tool(client, d, DOCUMENTS[d], text) for d, text in texts.items()]
+        tools = [specialist_tool(client, d, file_tools({DOCUMENTS[d]: text})) for d, text in texts.items()]
+        tools.append(specialist_tool(client, "support tickets", ticket_tools(all_tickets)))
     else:
         raise ValueError(f"Unknown setup: {setup}")
     return run_agent(client, "chatbot", prompts.CHATBOT, question, tools)

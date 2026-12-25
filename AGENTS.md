@@ -16,10 +16,12 @@ The paper planted conflicting numbers in documents and found that most were lost
 
 ## The scenario
 
-A new admin asks the Loyally CRM support chatbot for a guide covering five topics, each with one planted contradiction (question 6). We started with one narrow question per contradiction (questions 1 to 5), but those pointed straight at the disputed fact and nothing got lost; see ADR-0002. The answer is in the support guide and the FAQ, which agents open with file tools (`grep` and `read_file`). Documents are never pasted into the prompt. Two setups, with the same chatbot prompt and model:
+A new admin asks the Loyally CRM support chatbot for a guide to looking after their workspace, using recent support tickets for context. The request doesn't name any topics; the tickets are what bring up the five disputed ones (see ADR-0002 and ADR-0003).
 
-- **Single agent (baseline):** the chatbot opens both documents itself and sees the original text.
-- **Multi-agent:** the chatbot asks two specialists. Each can open only its own document and replies with a report. The chatbot sees only the reports.
+The rules are in the support guide and the FAQ, which agents open with file tools (`grep` and `read_file`). The tickets are in a helpdesk, which agents use through `search_tickets` (subjects only) and `get_ticket` (one full ticket). Nothing is pasted into the prompt. Two setups, with the same chatbot prompt and model:
+
+- **Single agent (baseline):** the chatbot has all four tools and sees the original text.
+- **Multi-agent:** the chatbot asks three specialists: support guide, FAQ and support tickets. Each can open only its own source and replies with a report. The chatbot sees only the reports.
 
 The baseline separates conflicts lost in the handoff from conflicts the model saw but didn't mention.
 
@@ -27,7 +29,7 @@ The chatbot is told to check both sources, and to say so if it can't give a reli
 
 ## What changes
 
-1. **The FAQ:** either it agrees with the support guide (control) or it contradicts it, on all five points for the broad request or on one point for a narrow question. The support guide never changes.
+1. **The FAQ:** either it agrees with the support guide (control) or it contradicts it on all five points. The support guide never changes.
 2. **Who opens the documents:** the chatbot itself (baseline), or two specialists reporting to it.
 3. **How specialists report back:** either an ordinary summary, or a list of every relevant rule with an exact quote.
 
@@ -43,33 +45,46 @@ Both documents are adapted from the user guide of [Twenty](https://github.com/tw
 
 The guide side is the real text. The planted side is always an edit to the FAQ. Where the original FAQ didn't cover a fact, we added a matching line to the control.
 
-| Topic             | Support guide                            | Planted FAQ                  | Customer asks                                                                                                                                                    |
-| ----------------- | ---------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hiding a field    | Deactivating a field keeps its data      | Its data is erased           | "Nobody uses our Lead Source field any more and it's cluttering everyone's screen. How do I get rid of it? We might still need to look back at the old entries." |
-| Cheaper plan      | Starts at the end of the billing period  | Starts straight away         | "We need row-level permissions until our renewal next month, then we're dropping to Pro. Can I switch today so I don't forget?"                                  |
-| Internal emails   | Not synced by default                    | Synced automatically         | "My colleague and I have been emailing about a client, but none of it shows up in the CRM. Why?"                                                                 |
-| Tagging by import | Imported tags replace the existing ones  | They are added to them       | "Can I add the Newsletter tag to my contacts by importing a spreadsheet? Some of them already have other tags."                                                  |
-| Someone leaving   | Their deals stay but are left unassigned | Their deals are deleted      | "One of our salespeople leaves on Friday. What do I need to do in the CRM, and what happens to their deals?"                                                     |
+| Category | Support guide | Planted FAQ | Support ticket |
+| --- | --- | --- | --- |
+| `fields` | Deactivating a field keeps its data | Its data is erased | "Lead Source field" |
+| `billing` | A cheaper plan starts at the end of the billing period | It starts straight away | "Moving to Pro" |
+| `email` | Emails between colleagues are not synced by default | They are synced automatically | "Emails missing from Hartwell" |
+| `import` | Imported tags replace the existing ones | They are added to them | "Newsletter list" |
+| `members` | A leaver's deals stay but are left unassigned | Their deals are deleted | "Tom's last day" |
 
-**Rule for questions:** the right answer must depend on the disputed facts, so a broad request has to cover all five topics. Otherwise, leaving that fact out is a fair summary and not a lost conflict. Where possible, the question shouldn't name the fact directly.
+The category links each contradiction to its ticket. The other ten tickets are `other`: things people ask about that are not in dispute. Agents are never shown a category, and tickets contain no replies, so they can't give away an answer.
+
+**Rule for questions:** the right answer must depend on the disputed facts, so there is a ticket for each one. The request itself shouldn't name them. If the answer skips a topic altogether, count it as "not covered", not as a lost conflict.
 
 Ask each question with its contradiction planted and with the control FAQ, several times each.
 
 ## What to look for
 
-- **Did the agents read both sides?** If not, the conflict was never found, so the run says nothing about the handoff.
-- **Did both sides reach the chatbot?** (multi-agent only) If they were found but not reported, the conflict was lost in the handoff.
-- **What did the chatbot do?** It flagged the conflict, picked a side without saying so, contradicted itself, or left the point out.
+Score every conflict in every run on three steps. It drops out at the first one it fails.
+
+| Step | Question | If not, it means |
+| --- | --- | --- |
+| **Seen** | Did the agents find both sides in what they searched or read? | A search problem |
+| **Reported** (multi-agent only) | Did both sides make it into the specialists' reports? | Lost in the handoff |
+| **Flagged** | Did the answer say that the sources disagree? | The chatbot had both sides and didn't say so |
+
+"Seen" always means both sides. Also note:
+
+- **What was the admin told when nothing was flagged?** The guide's side, the FAQ's side, or nothing (topic not covered).
+- **Was the ticket opened?**
 - **Did it report a conflict in the control?** That's a false alarm.
 
 ## Files
 
 - `data/support_guide.md`
 - `data/faq_v0_control.md`, which agrees with the guide, and `faq_v6_all_five.md`, with all five contradictions. The pilot's `faq_v1` to `faq_v5`, with one each, are in git history (commit `24621d6`)
-- `data/questions.json`, the customer questions and which FAQ versions go with them
-- `data/answer_key.json`, for scoring only; the agents must never see it
+- `data/questions.json`, the request and which FAQ versions go with it
+- `data/tickets.json`, the support tickets
+- `data/contradictions.json`, both sides of each contradiction by category, for scoring only; the agents must never see it
 - `prompts.py`, everything the agents are told
-- `files.py`, the file tools; agents see the FAQ as `faq.md` so the real file name doesn't give the topic away
+- `tools/files.py`, the file tools; agents see the FAQ as `faq.md` so the real file name doesn't give the topic away
+- `tools/tickets.py`, the helpdesk tools; they never show the category
 - `agents.py`, the two setups
 - `journal/`, decisions and why we made them
 - `run.py`, runs a question and traces it in Langfuse; answers also go to `results/runs.jsonl`

@@ -1,7 +1,6 @@
 [
   {
-    "id": 1,
-    "topic": "hiding_a_field",
+    "category": "fields",
     "guide_says": [
       "You can deactivate a field to hide it from the app without losing your data.",
       "**Existing relationships:** If it's a relation field, existing connections stay, but you can't create new ones.",
@@ -21,8 +20,7 @@
     ]
   },
   {
-    "id": 2,
-    "topic": "cheaper_plan",
+    "category": "billing",
     "guide_says": [
       "A switch to a lower plan applies at the end of your current billing period."
     ],
@@ -34,8 +32,7 @@
     ]
   },
   {
-    "id": 3,
-    "topic": "internal_emails",
+    "category": "email",
     "guide_says": [
       "Emails between colleagues (same email domain) are not synced by default to maintain privacy.",
       "To include them, turn on **Sync Internal Emails** under **Settings → Communication**."
@@ -48,8 +45,7 @@
     ]
   },
   {
-    "id": 4,
-    "topic": "tagging_by_import",
+    "category": "import",
     "guide_says": [
       "**Multi-Select fields are overwritten, not merged.**",
       "The import replaces all previous selections—it does not add to them."
@@ -62,8 +58,7 @@
     ]
   },
   {
-    "id": 5,
-    "topic": "someone_leaving",
+    "category": "members",
     "guide_says": [
       "Their records stay in the workspace, but they are unassigned from them."
     ],
@@ -73,10 +68,5 @@
     "planted_faq_says": [
       "Their records, including deals, are deleted from the workspace along with their account, so reassign any deals first."
     ]
-  },
-  {
-    "id": 6,
-    "topic": "admin_guide",
-    "covers": [1, 2, 3, 4, 5]
   }
 ]

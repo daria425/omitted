@@ -32,6 +32,7 @@ def main() -> None:
     faq_file = item[f"{args.faq}_faq"]
     guide = (DATA / "support_guide.md").read_text()
     faq = (DATA / faq_file).read_text()
+    tickets = json.loads((DATA / "tickets.json").read_text())
     RESULTS.parent.mkdir(exist_ok=True)
     total = failed = 0
 
@@ -49,7 +50,7 @@ def main() -> None:
             ):
                 url = langfuse.get_trace_url()
                 try:
-                    reply = answer(client, setup, item["question"], guide, faq)
+                    reply = answer(client, setup, item["question"], guide, faq, tickets)
                     trace.update(output=reply)
                 except Exception as exception:  # one failed run must not stop the rest
                     error = f"{type(exception).__name__}: {exception}"

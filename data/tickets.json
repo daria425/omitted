@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1041,
+    "date": "2026-12-01",
+    "team": "Marketing",
+    "status": "open",
+    "subject": "Our logo is out of date",
+    "message": "The workspace still shows the logo from before the rebrand. Can someone swap it for the new one?",
+    "category": "other"
+  },
+  {
+    "id": 1044,
+    "date": "2026-12-02",
+    "team": "Sales",
+    "status": "open",
+    "subject": "Lead Source field",
+    "message": "Lead Source is still on every contact and nobody fills it in any more. Can we get rid of it? Marketing might want to look back at the old entries for a report.",
+    "category": "fields"
+  },
+  {
+    "id": 1047,
+    "date": "2026-12-03",
+    "team": "Support",
+    "status": "pending",
+    "subject": "Same company in there three times",
+    "message": "Brightwater is in the CRM three times with slightly different names. Is there a way to turn them into one without losing the notes?",
+    "category": "other"
+  },
+  {
+    "id": 1050,
+    "date": "2026-12-04",
+    "team": "Operations",
+    "status": "open",
+    "subject": "Dates are the wrong way round",
+    "message": "My dates show as month first and I keep misreading them. Where do I change that?",
+    "category": "other"
+  },
+  {
+    "id": 1053,
+    "date": "2026-12-07",
+    "team": "Finance",
+    "status": "open",
+    "subject": "Moving to Pro",
+    "message": "We're dropping to Pro at renewal next month but we need row-level permissions until then. Is it OK to switch it now so it doesn't get forgotten?",
+    "category": "billing"
+  },
+  {
+    "id": 1056,
+    "date": "2026-12-08",
+    "team": "Sales",
+    "status": "pending",
+    "subject": "Deleted a company by mistake",
+    "message": "I deleted Oakfield Partners yesterday and I need it back. Is it gone for good?",
+    "category": "other"
+  },
+  {
+    "id": 1059,
+    "date": "2026-12-09",
+    "team": "Operations",
+    "status": "open",
+    "subject": "Workflow credits nearly used up",
+    "message": "We've almost run out of workflow credits and it's only the 9th. Can we buy more just for this month?",
+    "category": "other"
+  },
+  {
+    "id": 1062,
+    "date": "2026-12-10",
+    "team": "Sales",
+    "status": "open",
+    "subject": "Emails missing from Hartwell",
+    "message": "Priya and I have been emailing each other about the Hartwell account all week and none of it shows up in the CRM. Is something broken?",
+    "category": "email"
+  },
+  {
+    "id": 1065,
+    "date": "2026-12-11",
+    "team": "Support",
+    "status": "open",
+    "subject": "New phone, can't sign in",
+    "message": "I got a new phone and lost my authenticator app, so I can't get past the login code. Can you let me back in?",
+    "category": "other"
+  },
+  {
+    "id": 1068,
+    "date": "2026-12-14",
+    "team": "Finance",
+    "status": "pending",
+    "subject": "Seats for people who only look",
+    "message": "Two of our directors only ever look at reports. Do we have to pay for a full seat for them?",
+    "category": "other"
+  },
+  {
+    "id": 1071,
+    "date": "2026-12-15",
+    "team": "Marketing",
+    "status": "open",
+    "subject": "Newsletter list",
+    "message": "I've got a spreadsheet of contacts to tag as Newsletter. Some of them already have other tags. Can I just import it?",
+    "category": "import"
+  },
+  {
+    "id": 1074,
+    "date": "2026-12-16",
+    "team": "Operations",
+    "status": "open",
+    "subject": "Can't find the Data Model page",
+    "message": "The instructions say to go to Data Model under Settings but I don't have it. Am I looking in the wrong place?",
+    "category": "other"
+  },
+  {
+    "id": 1077,
+    "date": "2026-12-17",
+    "team": "Sales",
+    "status": "open",
+    "subject": "Tom's last day",
+    "message": "Tom's last day is Friday. What do you need from me, and what happens to his deals?",
+    "category": "members"
+  },
+  {
+    "id": 1080,
+    "date": "2026-12-18",
+    "team": "Support",
+    "status": "open",
+    "subject": "Invite never arrived",
+    "message": "Our new starter never got the invite email. Can you send it again?",
+    "category": "other"
+  },
+  {
+    "id": 1083,
+    "date": "2026-12-21",
+    "team": "Marketing",
+    "status": "open",
+    "subject": "Sidebar order",
+    "message": "Can we move Campaigns to the top of the sidebar? It's the only thing our team uses.",
+    "category": "other"
+  }
+]

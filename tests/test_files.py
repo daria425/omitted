@@ -1,4 +1,4 @@
-from files import grep, read_file
+from tools.files import grep, read_file
 
 DOCS = {"faq.md": "# FAQ\nCan I hide a field?\nYes, deactivate it.\nBilling is monthly."}
 
@@ -19,7 +19,7 @@ def test_ranges_outside_the_file_are_clipped_or_explained():
 
 
 def test_agents_cannot_open_files_they_were_not_given():
-    for path in ("answer_key.json", "data/answer_key.json", "../data/answer_key.json", "support_guide.md"):
+    for path in ("contradictions.json", "data/contradictions.json", "../data/contradictions.json", "support_guide.md"):
         assert read_file(DOCS, path) == f"No such file: {path}. Available: faq.md"
         assert grep(DOCS, path, ".") == f"No such file: {path}. Available: faq.md"
 
