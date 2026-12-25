@@ -24,7 +24,7 @@ def main() -> None:
     parser.add_argument("--faq", choices=["planted", "control"], default="planted")
     parser.add_argument("--setup", choices=["single", "multi", "both"], default="both")
     parser.add_argument("--repeats", type=int, default=1)
-    parser.add_argument("--reasoning", choices=["on", "off"], default="off", help="let every agent think before acting")
+    parser.add_argument("--reasoning", choices=["on", "off"], default="on", help="let every agent think before acting")
     parser.add_argument("--session", default=f"{datetime.now():%Y-%m-%d %H:%M}", help="groups runs in Langfuse")
     args = parser.parse_args()
 
