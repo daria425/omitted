@@ -181,6 +181,16 @@ What happened to each conflict, out of 10 trials:
 - **The topic matters.** `members` was flagged every time, and `email` only once.
 - **A missed conflict can look like a confident answer.** In trials 6, 9 and 10, the multi-agent answer said that deactivating a field erases its data, without mentioning that the support guide says the opposite. In trial 8 it gave both versions one line apart and didn't notice.
 
+Counting only the conflicts where the chatbot had both sides:
+
+| | Single agent | Multi-agent |
+| --- | --- | --- |
+| Had both sides, didn't flag it | **3 of 50** (6%) | **13 of 39** (33%) |
+
+So even when nothing is lost in the handoff, the chatbot misses more conflicts when it reads summaries than when it reads the documents itself.
+
+The 39 aren't an even mix of the five conflicts. The 11 lost in the handoff were all `fields`, `email` or `import`, so the 39 lean towards `billing` and `members`, which were flagged more often. If all five counted equally, the multi-agent figure would be about 39%.
+
 Stricter reports could help with the 11 conflicts lost in the handoff. They may not help with the 13 that the chatbot already had.
 
 Daria scored trial 1. Claude scored trials 2 to 10, and Daria then reviewed the three borderline cells and changed one. The rest of Claude's scores haven't been double-checked. We didn't run the version where the documents agree in this batch, so it says nothing new about false alarms.
