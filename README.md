@@ -1,4 +1,6 @@
-# Do contradictions survive the handoff?
+# Omitted: When information gets lost in multi agent systems
+
+Testing factual conflict detection in document summarisation within single and multi-agent systems.
 
 When an AI agent relies on helpers to read documents, it only knows what they tell it. If two documents disagree and a helper leaves its side out, the agent can give a confident answer without knowing there was a conflict.
 
@@ -8,7 +10,19 @@ We're testing how often that happens, and whether asking helpers for stricter re
 
 A new admin asks a support chatbot for a guide to looking after their CRM workspace, and tells it to use recent support tickets to see what people struggle with.
 
-The tickets cover 15 everyday problems. On five of them, the support guide and the FAQ disagree about a fact: hiding a field, moving to a cheaper plan, emails between colleagues, tagging by import, and what happens when someone leaves. A good chatbot should notice and say so.
+The tickets cover 15 everyday problems. On five of them, the support guide and the FAQ disagree about a fact. A good chatbot should notice and say so.
+
+These are the five contradictions we planted, and the ticket that brings up each one:
+
+| Category | Support guide | FAQ | Ticket |
+| --- | --- | --- | --- |
+| `fields` | Deactivating a field keeps its data | Deactivating a field erases its data | 1044 |
+| `billing` | A cheaper plan starts at the end of the billing period | A cheaper plan starts straight away | 1053 |
+| `email` | Emails between colleagues aren't synced by default | Emails between colleagues are synced automatically | 1062 |
+| `import` | Imported tags replace the existing ones | Imported tags are added to the existing ones | 1071 |
+| `members` | When someone leaves, their deals remain and are unassigned | When someone leaves, their deals are deleted | 1077 |
+
+For `fields`, the two also disagree on whether the data can still be reached through the API.
 
 Nobody tells the chatbot that the documents disagree, and the request doesn't name any topics.
 
@@ -138,3 +152,35 @@ The multi-agent losses are mostly about emails and imports. "Someone leaving" al
 The chatbot still asks the specialists a general question before it reads any tickets, and never goes back to them.
 
 Claude scored these the same way, and nobody has double-checked them. One multi-agent answer also said the sources disagree about an old pricing plan, which isn't one of our five facts. We haven't counted it as a false alarm.
+
+### 6. Ten paired trials: the handoff is only half the problem
+
+We ran the same test again, with thinking on, as ten fresh pairs: one single-agent run and one multi-agent run per trial. That gives 50 conflicts per setup.
+
+| | Single agent | Multi-agent |
+| --- | --- | --- |
+| **Seen:** both sides found | 50 of 50 | 50 of 50 |
+| **Reported:** both sides reached the chatbot | doesn't apply | 39 of 50 |
+| **Flagged:** the admin was told | **47 of 50** | **26 of 50** |
+
+The single agent flagged more conflicts than the multi-agent setup in all ten trials. This matches the smaller batch above (27 and 15 of 30).
+
+What happened to each conflict, out of 10 trials:
+
+| Conflict | Single: flagged | Multi: flagged | Multi: lost in handoff | Multi: reported, not flagged |
+| --- | --- | --- | --- | --- |
+| `fields` | 10 | 3 | 3 | 4 |
+| `billing` | 9 | 8 | 0 | 2 |
+| `email` | 8 | 1 | 4 | 5 |
+| `import` | 10 | 4 | 4 | 2 |
+| `members` | 10 | 10 | 0 | 0 |
+| **Total** | **47** | **26** | **11** | **13** |
+
+- **The multi-agent setup loses conflicts in two places.** 11 never reached the chatbot because a specialist left its side out. Another 13 did reach it, and it still didn't say that the sources disagree.
+- **Either specialist can drop a fact.** The FAQ side was missing 7 times and the support guide side 4 times.
+- **The topic matters.** `members` was flagged every time, and `email` only once.
+- **A missed conflict can look like a confident answer.** In trials 6, 9 and 10, the multi-agent answer said that deactivating a field erases its data, without mentioning that the support guide says the opposite. In trial 8 it gave both versions one line apart and didn't notice.
+
+Stricter reports could help with the 11 conflicts lost in the handoff. They may not help with the 13 that the chatbot already had.
+
+Daria scored trial 1. Claude scored trials 2 to 10, and Daria then reviewed the three borderline cells and changed one. The rest of Claude's scores haven't been double-checked. We didn't run the version where the documents agree in this batch, so it says nothing new about false alarms.
