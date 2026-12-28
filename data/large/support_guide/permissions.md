@@ -4,7 +4,7 @@
 
 ### Key features
 
-- **Role-based access**: Assign the built-in **Admin** and **Member** roles. You can edit the **Member** role's permissions. On the **Admin** role, you can edit record permissions (object, field and row-level access), but you can't change its settings permissions or its name. On Loyally Cloud, creating and assigning custom roles to members or API keys requires the **Organization** plan (except Pro (Early)); AI agents can have custom roles on any plan. Self-hosted instances include custom roles on every plan.
+- **Role-based access**: Assign the built-in **Admin** and **Member** roles. You can edit the **Member** role's permissions. On the **Admin** role, you can edit record permissions (object, field and row-level access), but you can't change its settings permissions or its name. On Loyally Cloud, creating and assigning custom roles to members or API keys requires the **Organization** plan; AI agents can have custom roles on any plan. Self-hosted instances include custom roles on every plan.
 - **Object permissions**: Control who can view, edit, or delete records
 - **Field permissions**: Restrict access to sensitive fields
 - **Settings permissions**: Control access to workspace configuration
@@ -21,7 +21,7 @@ Loyally's permission system allows you to control access to three main areas:
 
 ### Create a Role
 
-**Note:** On Loyally Cloud, creating and assigning custom roles to members or API keys requires the **Organization** plan. On **Pro**, members use the built-in **Admin** and **Member** roles; AI agents can have custom roles on any plan. **Pro (Early)** plans retain custom roles, and self-hosted instances include them on every plan.
+**Note:** On Loyally Cloud, creating and assigning custom roles to members or API keys requires the **Organization** plan. On **Pro**, members use the built-in **Admin** and **Member** roles; AI agents can have custom roles on any plan. Self-hosted instances include custom roles on every plan.
 
 To create a new role:
 

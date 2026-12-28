@@ -72,7 +72,7 @@ See Credits for how personal AI usage and workspace credits work.
 #### Early Cloud Plans
 Subscriptions that started before the current plans keep their price and terms for as long as they stay on them. The Plans page tags these plans **Early**. Once you switch away from one, you can't pick it again.
 - **Organization (Early)** with personal AI usage (the previous Organization plan): about 500 AI tasks per member per week, 4 workspace credits per user per month, 20 free Call Recorder hours per user per month, the Premium features, SSO, audit logs, index management and priority support. LinkedIn messaging costs $7 per account per month.
-- **Pro (Early)** and **Organization (Early)** without personal AI usage: 5 workspace credits per month (50 per year on yearly billing). Both include index management. Pro (Early) keeps custom roles with field-level permissions. Organization (Early) adds the Premium features, SSO, audit logs and priority support.
+- **Pro (Early)** and **Organization (Early)** without personal AI usage: 5 workspace credits per month (50 per year on yearly billing). Both include index management. Organization (Early) adds the Premium features, SSO, audit logs and priority support.
 
 ### Self-Hosted Plans
 
@@ -93,7 +93,7 @@ For teams who need premium features while self-hosting:
 ### Premium Features
 
 Premium features are available on the Organization and Enterprise plans on Cloud, and on the Organization (Self-Hosted) plan:
-- **Custom roles**: Roles beyond Admin and Member, with object and field permissions (on Cloud, Pro (Early) keeps them too; self-hosted instances include them on every plan)
+- **Custom roles**: Roles beyond Admin and Member, with object and field permissions (self-hosted instances include them on every plan)
 - **Row-level permissions**: Fine-grained access control at the record level
 - **Validation rules**: Block saves that break a rule you define
 - **Usage limits for members, API keys and apps**: Cap what each of them can spend

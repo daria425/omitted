@@ -6,7 +6,7 @@
 
 #### What roles come with Loyally by default?
 
-Loyally comes with **Admin** and **Member** roles by default. On Loyally Cloud, you can create and assign additional custom roles to members or API keys on the **Organization** plan (except Pro (Early)). On **Pro**, members use the built-in **Admin** and **Member** roles. AI agents can have custom roles on any plan, and self-hosted instances include custom roles on every plan.
+Loyally comes with **Admin** and **Member** roles by default. On Loyally Cloud, you can create and assign additional custom roles to members or API keys on the **Organization** plan. On **Pro**, members use the built-in **Admin** and **Member** roles. AI agents can have custom roles on any plan, and self-hosted instances include custom roles on every plan.
 
 #### Can I delete the Admin role?
 
@@ -22,7 +22,7 @@ Go to **Settings → General → Security**, find the **Default Role** option in
 
 #### Can I assign multiple roles to one user?
 
-No, each user can only have one role at a time. If you need a combination of permissions, create a custom role (on Loyally Cloud, available on the Organization plan or above, and on Pro (Early)).
+No, each user can only have one role at a time. If you need a combination of permissions, create a custom role (on Loyally Cloud, available on the Organization plan or above).
 
 ### Permissions
 

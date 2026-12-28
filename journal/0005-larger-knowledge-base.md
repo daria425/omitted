@@ -50,3 +50,4 @@ The pages come from Twenty's docs at commit `e7a08dab53f2`. All of its FAQ pages
 
 - The guide now states some facts in several places, above all that emails between colleagues aren't synced. Those may be easier to find than before
 - Twenty's FAQ and guide describe different ways to buy credits for one month. Both work, so we don't count it as a contradiction, but an answer might mention it
+- We missed one accidental contradiction, about whether the Pro (Early) plan includes custom roles. It was in the documents for the first ten trials and three controls (commit `a66a01c`), and was cut from the guide and both FAQs afterwards
