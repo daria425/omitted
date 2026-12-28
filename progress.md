@@ -127,4 +127,16 @@ In the tests above, each specialist read its whole document in one go. Real syst
 
 We read both sources in full to look for accidental contradictions, and left out four pages that had them.
 
-The first two trials ran on 28/12/26. Agents no longer read everything: they pick files and search for keywords. Daria is scoring these two before we run more.
+Agents no longer read everything: they pick files and search for keywords. Four early runs from 28/12/26 are set aside and weren't scored.
+
+**Trial 1**, scored by Daria and checked by Claude against the traces:
+
+| Conflict  | Single agent | Multi-agent     |
+| --------- | ------------ | --------------- |
+| `fields`  | not seen     | not seen        |
+| `billing` | not flagged  | flagged         |
+| `email`   | not seen     | lost in handoff |
+| `import`  | not seen     | not seen        |
+| `members` | flagged      | flagged         |
+
+Conflicts now go missing before the handoff, because an agent never opens the right file or reads only part of it. The admin can then be told one side as fact: the single agent said that deactivating a field erases its data, having read only the FAQ. It's one trial, so this may not hold.
