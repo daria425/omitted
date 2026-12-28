@@ -18,7 +18,7 @@ The paper planted conflicting numbers in documents and found that most were lost
 
 A new admin asks the Loyally CRM support chatbot for a guide to looking after their workspace, using recent support tickets for context. The request doesn't name any topics; the tickets are what bring up the five disputed ones (see ADR-0002 and ADR-0003).
 
-The rules are in the support guide and the FAQ, which agents open with file tools (`grep` and `read_file`). The tickets are in a helpdesk, which agents use through `search_tickets` (subjects only) and `get_ticket` (one full ticket). Nothing is pasted into the prompt. Two setups, with the same chatbot prompt and model:
+The rules are in the support guide and the FAQ, which agents open with file tools (`list_files`, `grep` and `read_file`). The tickets are in a helpdesk, which agents use through `search_tickets` (subjects only) and `get_ticket` (one full ticket). Nothing is pasted into the prompt. Two setups, with the same chatbot prompt and model:
 
 - **Single agent (baseline):** the chatbot opens both documents itself and sees the original text.
 - **Multi-agent:** the chatbot asks two specialists, one for the support guide and one for the FAQ. Each can open only its own document and replies with a report. The chatbot sees only the reports.
@@ -39,7 +39,7 @@ The chatbot is told to check both sources, and to say so if it can't give a reli
 
 Both documents are adapted from the user guide of [Twenty](https://github.com/twentyhq/twenty), an open-source CRM, with the product renamed to Loyally. Real docs give us natural length and structure. The support guide comes from its how-to pages and the FAQ from its FAQ pages.
 
-- **Length:** around 4,000 words each. If a pilot shows nothing gets lost, add more Twenty pages.
+- **Length:** the support guide is about 28,400 words in 11 files and the FAQ about 9,400 in 10 (see ADR-0005). The first results used one file of about 4,000 words each, which we keep (`--docs small`). Reproducing those results exactly needs commit `984042f`, because the file tools have changed since.
 - **Licence:** Twenty's repo is mostly AGPLv3 and we found no separate licence for the docs. If the adapted documents are published, credit Twenty and keep them under AGPL.
 - **The control must be clean:** check the source pages for contradictions of their own. Known one: Twenty's docs say there is no CC address for syncing selected emails, but another page explains how to use one.
 
@@ -79,13 +79,14 @@ Score every conflict in every run on three steps. It drops out at the first one 
 
 ## Files
 
-- `data/support_guide.md`
+- `data/large/`, the current documents: `support_guide/`, `faq_control/` and `faq_planted/`
+- `data/support_guide.md`, the small support guide
 - `data/faq_v0_control.md`, which agrees with the guide, and `faq_v6_all_five.md`, with all five contradictions. The pilot's `faq_v1` to `faq_v5`, with one each, are in git history (commit `4a95a92`)
 - `data/questions.json`, the request and which FAQ versions go with it
 - `data/tickets.json`, the support tickets
 - `data/contradictions.json`, both sides of each contradiction by category, for scoring only; the agents must never see it
 - `prompts.py`, everything the agents are told
-- `tools/files.py`, the file tools; agents see the FAQ as `faq.md` so the real file name doesn't give the topic away
+- `tools/files.py`, the file tools; agents see the FAQ as `faq.md` or `faq/` so the real file name doesn't give the topic away
 - `tools/tickets.py`, the helpdesk tools; they never show the category
 - `agents.py`, the two setups
 - `journal/`, decisions and why we made them

@@ -10,15 +10,12 @@ import prompts
 from tools import files, tickets
 
 MODEL = "anthropic/claude-haiku-5.5"
-MAX_TURNS = 15
+MAX_TURNS = 30
 EFFORT = "medium"  # Haiku 5.5's own default, sent explicitly so a changed default can't alter results
 REQUEST_OPTIONS = {
     "provider": {"only": ["anthropic"]},
     "usage": {"include": True},  # returns the real cost, which Langfuse records
 }
-
-# File names as the agents see them. Real FAQ file names would give the planted topic away.
-DOCUMENTS = {"support guide": "support_guide.md", "FAQ": "faq.md"}
 
 STRING = {"type": "string"}
 INTEGER = {"type": "integer"}
@@ -102,21 +99,20 @@ def run_agent(client, name: str, system: str, message: str, tools: list[Tool], r
 
 
 def file_tools(documents: dict[str, str]) -> list[Tool]:
-    """grep and read_file, limited to these documents (file name -> text)."""
-    names = ", ".join(documents)
-    file = {"type": "string", "enum": list(documents)}
+    """list_files, grep and read_file, limited to these documents (file name -> text)."""
     return [
+        Tool("list_files", prompts.LIST_TOOL, {}, [], lambda: files.list_files(documents)),
         Tool(
             "grep",
-            prompts.GREP_TOOL.format(files=names),
-            {"file": file, "pattern": STRING, "context": INTEGER},
-            ["file", "pattern"],
-            lambda file, pattern, context=0: files.grep(documents, file, pattern, context),
+            prompts.GREP_TOOL,
+            {"pattern": STRING, "file": STRING, "context": INTEGER},
+            ["pattern"],
+            lambda pattern, file=None, context=0: files.grep(documents, pattern, file, context),
         ),
         Tool(
             "read_file",
-            prompts.READ_TOOL.format(files=names),
-            {"file": file, "start_line": INTEGER, "end_line": INTEGER},
+            prompts.READ_TOOL,
+            {"file": STRING, "start_line": INTEGER, "end_line": INTEGER},
             ["file"],
             lambda file, start_line=1, end_line=None: files.read_file(documents, file, start_line, end_line),
         ),
@@ -157,14 +153,16 @@ def specialist_tool(client, document: str, tools: list[Tool], reasoning: bool) -
 
 
 def answer(
-    client, setup: str, question: str, guide: str, faq: str, all_tickets: list[dict], reasoning: bool = False
+    client, setup: str, question: str, sources: dict[str, dict[str, str]], all_tickets: list[dict], reasoning: bool = False
 ) -> str:
-    """setup is "single" (the chatbot reads the documents) or "multi" (it asks specialists who do)."""
-    texts = {"support guide": guide, "FAQ": faq}
+    """setup is "single" (the chatbot reads the documents) or "multi" (it asks specialists who do).
+
+    sources maps "support guide" and "FAQ" to their files (file name -> text).
+    """
     if setup == "single":
-        tools = file_tools({DOCUMENTS[d]: text for d, text in texts.items()})
+        tools = file_tools({name: text for documents in sources.values() for name, text in documents.items()})
     elif setup == "multi":
-        tools = [specialist_tool(client, d, file_tools({DOCUMENTS[d]: text}), reasoning) for d, text in texts.items()]
+        tools = [specialist_tool(client, d, file_tools(documents), reasoning) for d, documents in sources.items()]
     else:
         raise ValueError(f"Unknown setup: {setup}")
     return run_agent(client, "chatbot", prompts.CHATBOT, question, tools + ticket_tools(all_tickets), reasoning)

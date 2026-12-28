@@ -10,10 +10,10 @@ TOOLS = {tool.name: tool for tool in file_tools({"faq.md": "Billing is monthly."
 @pytest.mark.parametrize(
     "name, arguments, reply",
     [
-        ("search", "{}", "No such tool: search. Available: grep, read_file"),
+        ("search", "{}", "No such tool: search. Available: list_files, grep, read_file"),
         ("grep", '{"file": "faq.md", ', "Invalid arguments: not valid JSON"),
         ("grep", '["faq.md"]', "Invalid arguments: expected a JSON object"),
-        ("grep", "", "Invalid arguments: missing file, pattern"),
+        ("grep", "", "Invalid arguments: missing pattern"),
         ("read_file", '{"file": "faq.md", "page": 2}', "Invalid arguments: unknown page"),
         ("read_file", '{"file": "faq.md", "start_line": "1"}', "Invalid arguments: start_line must be of type integer"),
     ],

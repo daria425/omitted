@@ -15,10 +15,11 @@ SPECIALIST = (
 )
 
 GREP_TOOL = (
-    "Find the lines in a file that match a pattern (regular expression, case-insensitive). "
-    "Set context to also show that many lines before and after each match, like grep -C. Files: {files}."
+    "Find the lines that match a pattern (regular expression, case-insensitive), in every file or only in the one you name. "
+    "Set context to also show that many lines before and after each match, like grep -C."
 )
-READ_TOOL = "Read a file, in full or between two line numbers. Files: {files}."
+LIST_TOOL = "List the files you can open, with their length."
+READ_TOOL = "Read a file, in full or between two line numbers."
 ASK_TOOL = "Ask the {document} specialist a question. They search the {document} and reply with what they find."
 SEARCH_TICKETS_TOOL = (
     "Search the support tickets by keyword, newest first. Leave the query out to list all recent tickets. "

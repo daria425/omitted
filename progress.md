@@ -120,3 +120,11 @@ The 39 aren't an even mix of the five conflicts. The 11 lost in the handoff were
 Stricter reports could help with the 11 conflicts lost in the handoff. They may not help with the 13 that the chatbot already had.
 
 Daria scored trial 1. Claude scored trials 2 to 10, and Daria then reviewed the three borderline cells and changed one. The rest of Claude's scores haven't been double-checked. We didn't run the version where the documents agree in this batch, so it says nothing new about false alarms.
+
+### 6. A larger knowledge base (in progress)
+
+In the tests above, each specialist read its whole document in one go. Real systems have far more to read, so we made the documents bigger: about 28,400 words for the support guide and 9,400 for the FAQ, split into files by topic. Nothing else about the test changed, and the same five contradictions are planted.
+
+We read both sources in full to look for accidental contradictions, and left out four pages that had them.
+
+The first two trials ran on 28/12/26. Agents no longer read everything: they pick files and search for keywords. Daria is scoring these two before we run more.

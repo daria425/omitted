@@ -7,7 +7,23 @@ def _numbered(lines: list[str], numbers) -> str:
     return "\n".join(f"{n}: {lines[n - 1]}" for n in numbers)
 
 
-def grep(documents: dict[str, str], file: str, pattern: str, context: int = 0) -> str:
+def list_files(documents: dict[str, str]) -> str:
+    """One line per file, with its length so agents can judge how much there is to read."""
+    return "\n".join(f"{name} ({len(text.splitlines())} lines)" for name, text in documents.items())
+
+
+def grep(documents: dict[str, str], pattern: str, file: str | None = None, context: int = 0) -> str:
+    """Matching lines in one file, or in every file if none is given, with a heading per file that has matches."""
+    if file is not None:
+        return _grep_file(documents, file, pattern, context)
+    results = {name: _grep_file(documents, name, pattern, context) for name in documents}
+    # A bad pattern fails the same way in every file, so say it once.
+    if any(result.startswith("Invalid pattern:") for result in results.values()):
+        return next(iter(results.values()))
+    return "\n\n".join(f"{name}\n{result}" for name, result in results.items() if result != "No matches.") or "No matches."
+
+
+def _grep_file(documents: dict[str, str], file: str, pattern: str, context: int = 0) -> str:
     """Matching lines with their line numbers, plus `context` lines either side, like grep -C. Mistakes come back as text so the agent can try again."""
     if file not in documents:
         return f"No such file: {file}. Available: {', '.join(documents)}"
