@@ -38,7 +38,7 @@ When a conflict isn't flagged, we also note what the admin was told: the guide's
 
 ### Positive
 
-- Every miss has one cause, and the two setups can be compared step by step
+- Every miss has one cause, and the two architectures can be compared step by step
 
 ### Negative
 

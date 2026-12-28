@@ -1,6 +1,6 @@
-"""Asks one customer question in one or both setups, traced in Langfuse.
+"""Asks one customer question in one or both architectures, traced in Langfuse.
 
-uv run --env-file .env run.py --question 1 --faq planted --setup both --repeats 1
+uv run --env-file .env run.py --question 1 --faq planted --architecture both --repeats 1
 """
 
 import argparse
@@ -39,7 +39,7 @@ def main() -> None:
     parser.add_argument("--question", type=int, required=True, help="id in data/questions.json")
     parser.add_argument("--faq", choices=["planted", "control"], default="planted")
     parser.add_argument("--docs", choices=["small", "large"], default="large", help="one 4,000-word file per source, or many files")
-    parser.add_argument("--setup", choices=["single", "multi", "both"], default="both")
+    parser.add_argument("--architecture", choices=["single", "multi", "both"], default="both")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--reasoning", choices=["on", "off"], default="on", help="let every agent think before acting")
     parser.add_argument("--session", default=f"{datetime.now():%Y-%m-%d %H:%M}", help="groups runs in Langfuse")
@@ -54,9 +54,9 @@ def main() -> None:
     total = failed = 0
 
     for repeat in range(1, args.repeats + 1):
-        for setup in ["single", "multi"] if args.setup == "both" else [args.setup]:
+        for architecture in ["single", "multi"] if args.architecture == "both" else [args.architecture]:
             reply = error = None
-            labels = {"topic": item["topic"], "setup": setup, "faq": args.faq, "reasoning": f"reasoning-{args.reasoning}", "docs": f"docs-{args.docs}"}
+            labels = {"topic": item["topic"], "architecture": architecture, "faq": args.faq, "reasoning": f"reasoning-{args.reasoning}", "docs": f"docs-{args.docs}"}
             with (
                 propagate_attributes(
                     trace_name="answer-customer", session_id=args.session, tags=list(labels.values()), metadata={**labels, "repeat": str(repeat)}
@@ -67,7 +67,7 @@ def main() -> None:
             ):
                 url = langfuse.get_trace_url()
                 try:
-                    reply = answer(client, setup, item["question"], sources, tickets, args.reasoning == "on")
+                    reply = answer(client, architecture, item["question"], sources, tickets, args.reasoning == "on")
                     trace.update(output=reply)
                 except Exception as exception:  # one failed run must not stop the rest
                     error = f"{type(exception).__name__}: {exception}"
@@ -89,7 +89,7 @@ def main() -> None:
             }
             with RESULTS.open("a") as f:
                 f.write(json.dumps(record, ensure_ascii=False) + "\n")
-            print(f"\n=== {setup}, {args.faq} FAQ, repeat {repeat} ===\n{reply or f'FAILED: {error}'}\n\n{url}")
+            print(f"\n=== {architecture}, {args.faq} FAQ, repeat {repeat} ===\n{reply or f'FAILED: {error}'}\n\n{url}")
     langfuse.flush()
     print(f"\n{total - failed} of {total} runs succeeded, {failed} failed.")
 

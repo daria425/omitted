@@ -26,7 +26,7 @@ For `fields`, the two also disagree on whether the data can still be reached thr
 
 Nobody tells the chatbot that the documents disagree, and the request doesn't name any topics.
 
-We compare two setups. The documents and the request are the same in both.
+We compare two architectures. The documents and the request are the same in both.
 
 ### Single agent
 

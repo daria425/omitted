@@ -10,7 +10,7 @@ The chatbot needs information from the support guide and the FAQ. We want it to 
 
 ## Decision
 
-Agents get two file tools, `grep` and `read_file`. The single agent can open both documents. In the multi-agent setup, each specialist can open only its own document, and the chatbot can open neither.
+Agents get two file tools, `grep` and `read_file`. The single agent can open both documents. In the multi-agent architecture, each specialist can open only its own document, and the chatbot can open neither.
 
 ## Alternatives Considered
 

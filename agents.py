@@ -1,4 +1,4 @@
-"""The two setups. The chatbot gets the same prompt in both; only its tools differ."""
+"""The two architectures. The chatbot gets the same prompt in both; only its tools differ."""
 
 import json
 from collections.abc import Callable
@@ -153,16 +153,16 @@ def specialist_tool(client, document: str, tools: list[Tool], reasoning: bool) -
 
 
 def answer(
-    client, setup: str, question: str, sources: dict[str, dict[str, str]], all_tickets: list[dict], reasoning: bool = False
+    client, architecture: str, question: str, sources: dict[str, dict[str, str]], all_tickets: list[dict], reasoning: bool = False
 ) -> str:
-    """setup is "single" (the chatbot reads the documents) or "multi" (it asks specialists who do).
+    """architecture is "single" (the chatbot reads the documents) or "multi" (it asks specialists who do).
 
     sources maps "support guide" and "FAQ" to their files (file name -> text).
     """
-    if setup == "single":
+    if architecture == "single":
         tools = file_tools({name: text for documents in sources.values() for name, text in documents.items()})
-    elif setup == "multi":
+    elif architecture == "multi":
         tools = [specialist_tool(client, d, file_tools(documents), reasoning) for d, documents in sources.items()]
     else:
-        raise ValueError(f"Unknown setup: {setup}")
+        raise ValueError(f"Unknown architecture: {architecture}")
     return run_agent(client, "chatbot", prompts.CHATBOT, question, tools + ticket_tools(all_tickets), reasoning)

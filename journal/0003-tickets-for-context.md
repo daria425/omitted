@@ -10,7 +10,7 @@ The first broad request (ADR-0002) listed the five topics. The chatbot turned it
 
 ## Decision
 
-The request names no topics and points to recent support tickets instead. Fifteen tickets sit in a helpdesk with two tools: search (subjects only) and open one ticket. Five tickets link to a contradiction by category and ten are about other things. The chatbot reads the tickets itself in both setups, so the only difference between them is who opens the documents.
+The request names no topics and points to recent support tickets instead. Fifteen tickets sit in a helpdesk with two tools: search (subjects only) and open one ticket. Five tickets link to a contradiction by category and ten are about other things. The chatbot reads the tickets itself in both architectures, so the only difference between them is who opens the documents.
 
 ## Alternatives Considered
 

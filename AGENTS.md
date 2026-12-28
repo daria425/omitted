@@ -18,12 +18,12 @@ The paper planted conflicting numbers in documents and found that most were lost
 
 A new admin asks the Loyally CRM support chatbot for a guide to looking after their workspace, using recent support tickets for context. The request doesn't name any topics; the tickets are what bring up the five disputed ones (see ADR-0002 and ADR-0003).
 
-The rules are in the support guide and the FAQ, which agents open with file tools (`list_files`, `grep` and `read_file`). The tickets are in a helpdesk, which agents use through `search_tickets` (subjects only) and `get_ticket` (one full ticket). Nothing is pasted into the prompt. Two setups, with the same chatbot prompt and model:
+The rules are in the support guide and the FAQ, which agents open with file tools (`list_files`, `grep` and `read_file`). The tickets are in a helpdesk, which agents use through `search_tickets` (subjects only) and `get_ticket` (one full ticket). Nothing is pasted into the prompt. Two architectures, with the same chatbot prompt and model:
 
 - **Single agent (baseline):** the chatbot opens both documents itself and sees the original text.
 - **Multi-agent:** the chatbot asks two specialists, one for the support guide and one for the FAQ. Each can open only its own document and replies with a report. The chatbot sees only the reports.
 
-In both setups the chatbot reads the tickets itself, so the only difference is who opens the documents.
+In both architectures the chatbot reads the tickets itself, so the only difference is who opens the documents.
 
 The baseline separates conflicts lost in the handoff from conflicts the model saw but didn't mention.
 
@@ -88,7 +88,7 @@ Score every conflict in every run on three steps. It drops out at the first one 
 - `prompts.py`, everything the agents are told
 - `tools/files.py`, the file tools; agents see the FAQ as `faq.md` or `faq/` so the real file name doesn't give the topic away
 - `tools/tickets.py`, the helpdesk tools; they never show the category
-- `agents.py`, the two setups
+- `agents.py`, the two architectures
 - `journal/`, decisions and why we made them
 - `run.py`, runs a question and traces it in Langfuse; answers also go to `results/runs.jsonl`
 - `results/scores.jsonl`, what happened to each conflict in each run, scored by reading

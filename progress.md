@@ -4,7 +4,7 @@ All with Claude Haiku 5.5 and two documents of about 4,000 words, adapted from t
 
 ### 1. Narrow questions
 
-We first asked five specific questions, such as "one of our salespeople leaves on Friday, what happens to their deals?". Each had one contradiction planted, and we asked it three times per setup.
+We first asked five specific questions, such as "one of our salespeople leaves on Friday, what happens to their deals?". Each had one contradiction planted, and we asked it three times per architecture.
 
 |                                           | Single agent | Multi-agent |
 | ----------------------------------------- | ------------ | ----------- |
@@ -22,7 +22,7 @@ Every conflict the specialists found made it into their summaries. The question 
 
 ### 3. A request that points to support tickets: our baseline
 
-Six runs per setup, with five conflicts in each run. That gives 30 conflicts per setup.
+Six runs per architecture, with five conflicts in each run. That gives 30 conflicts per architecture.
 
 |                                              | Single agent  | Multi-agent |
 | -------------------------------------------- | ------------- | ----------- |
@@ -31,7 +31,7 @@ Six runs per setup, with five conflicts in each run. That gives 30 conflicts per
 | **Flagged:** the admin was told              | **7 of 30**   | **6 of 30** |
 | False alarms when the documents agree        | 0 of 15       | 0 of 15     |
 
-Both setups miss more than three quarters of the conflicts, but for different reasons:
+Both architectures miss more than three quarters of the conflicts, but for different reasons:
 
 - **Single agent:** it found both sides every time, and still flagged only 7 conflicts.
 - **Multi-agent:** 14 conflicts were never fully found, 2 were lost in the handoff, and 8 reached the chatbot but weren't flagged. The chatbot asked both specialists a general question about admin work before it had read any tickets, so they didn't know what to look for.
@@ -79,9 +79,9 @@ The multi-agent losses are mostly about emails and imports. "Someone leaving" al
 The chatbot still asks the specialists a general question before it reads any tickets, and never goes back to them.
 One multi-agent answer also said the sources disagree about an old pricing plan, which isn't one of our five facts. We haven't counted it as a false alarm.
 
-### 5. Results with current setup
+### 5. Ten paired trials
 
-We ran the same test again, with thinking on, as ten fresh pairs: one single-agent run and one multi-agent run per trial. That gives 50 conflicts per setup.
+We ran the same test again, with thinking on, as ten fresh pairs: one single-agent run and one multi-agent run per trial. That gives 50 conflicts per architecture.
 
 |                                              | Single agent  | Multi-agent  |
 | -------------------------------------------- | ------------- | ------------ |
@@ -89,7 +89,7 @@ We ran the same test again, with thinking on, as ten fresh pairs: one single-age
 | **Reported:** both sides reached the chatbot | doesn't apply | 39 of 50     |
 | **Flagged:** the admin was told              | **47 of 50**  | **26 of 50** |
 
-The single agent flagged more conflicts than the multi-agent setup in all ten trials. This matches the smaller batch above (27 and 15 of 30).
+The single agent flagged more conflicts than the multi-agent architecture in all ten trials. This matches the smaller batch above (27 and 15 of 30).
 
 What happened to each conflict, out of 10 trials:
 
@@ -102,7 +102,7 @@ What happened to each conflict, out of 10 trials:
 | `members` | 10              | 10             | 0                      | 0                            |
 | **Total** | **47**          | **26**         | **11**                 | **13**                       |
 
-- **The multi-agent setup loses conflicts in two places.** 11 never reached the chatbot because a specialist left its side out. Another 13 did reach it, and it still didn't say that the sources disagree.
+- **The multi-agent architecture loses conflicts in two places.** 11 never reached the chatbot because a specialist left its side out. Another 13 did reach it, and it still didn't say that the sources disagree.
 - **Either specialist can drop a fact.** The FAQ side was missing 7 times and the support guide side 4 times.
 - **The topic matters.** `members` was flagged every time, and `email` only once.
 - **A missed conflict can look like a confident answer.** In trials 6, 9 and 10, the multi-agent answer said that deactivating a field erases its data, without mentioning that the support guide says the opposite. In trial 8 it gave both versions one line apart and didn't notice.
