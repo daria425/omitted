@@ -52,6 +52,8 @@ When a conflict isn't flagged, the admin usually gets one side as if it were cer
 
 Everything above ran with the model's thinking step turned off. We repeated the ticket request with it turned on for every agent, and changed nothing else.
 
+Haiku 5.5 thinks by default, at medium effort. So "on" is how the model normally runs, and the earlier results with it off are the unusual ones. We checked the traces on 28/12/26: no thinking in any of the "off" runs, and thinking by every agent in the "on" runs. From now on we set medium effort explicitly.
+
 |                                                         | Single agent         | Multi-agent          |
 | ------------------------------------------------------- | -------------------- | -------------------- |
 | **Seen:** both sides found                              | 30 of 30             | 30 of 30             |

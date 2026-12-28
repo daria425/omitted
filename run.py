@@ -12,7 +12,7 @@ from pathlib import Path
 from langfuse import get_client, propagate_attributes
 from langfuse.openai import OpenAI  # traces every model call
 
-from agents import MODEL, answer
+from agents import EFFORT, MODEL, answer
 
 DATA = Path("data")
 RESULTS = Path("results/runs.jsonl")
@@ -66,6 +66,7 @@ def main() -> None:
                 "faq_file": faq_file,
                 "repeat": repeat,
                 "model": MODEL,
+                "effort": EFFORT if args.reasoning == "on" else None,
                 "question": item["question"],
                 "answer": reply,
                 "error": error,

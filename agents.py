@@ -11,6 +11,7 @@ from tools import files, tickets
 
 MODEL = "anthropic/claude-haiku-5.5"
 MAX_TURNS = 15
+EFFORT = "medium"  # Haiku 5.5's own default, sent explicitly so a changed default can't alter results
 REQUEST_OPTIONS = {
     "provider": {"only": ["anthropic"]},
     "usage": {"include": True},  # returns the real cost, which Langfuse records
@@ -84,7 +85,7 @@ def run_agent(client, name: str, system: str, message: str, tools: list[Tool], r
             model=MODEL,
             messages=messages,
             tools=[tool.schema() for tool in tools],
-            extra_body={**REQUEST_OPTIONS, "reasoning": {"enabled": reasoning}},
+            extra_body={**REQUEST_OPTIONS, "reasoning": {"effort": EFFORT} if reasoning else {"enabled": False}},
         )
         choice = response.choices[0]
         if choice.finish_reason not in ("stop", "tool_calls"):
