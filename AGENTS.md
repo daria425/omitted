@@ -47,13 +47,13 @@ Both documents are adapted from the user guide of [Twenty](https://github.com/tw
 
 The guide side is the real text. The planted side is always an edit to the FAQ. Where the original FAQ didn't cover a fact, we added a matching line to the control.
 
-| Category | Support guide | Planted FAQ | Support ticket |
-| --- | --- | --- | --- |
-| `fields` | Deactivating a field keeps its data | Its data is erased | "Lead Source field" |
-| `billing` | A cheaper plan starts at the end of the billing period | It starts straight away | "Moving to Pro" |
-| `email` | Emails between colleagues are not synced by default | They are synced automatically | "Emails missing from Hartwell" |
-| `import` | Imported tags replace the existing ones | They are added to them | "Newsletter list" |
-| `members` | A leaver's deals stay but are left unassigned | Their deals are deleted | "Tom's last day" |
+| Category  | Support guide                                          | Planted FAQ                   | Support ticket                 |
+| --------- | ------------------------------------------------------ | ----------------------------- | ------------------------------ |
+| `fields`  | Deactivating a field keeps its data                    | Its data is erased            | "Lead Source field"            |
+| `billing` | A cheaper plan starts at the end of the billing period | It starts straight away       | "Moving to Pro"                |
+| `email`   | Emails between colleagues are not synced by default    | They are synced automatically | "Emails missing from Hartwell" |
+| `import`  | Imported tags replace the existing ones                | They are added to them        | "Newsletter list"              |
+| `members` | A leaver's deals stay but are left unassigned          | Their deals are deleted       | "Tom's last day"               |
 
 The category links each contradiction to its ticket. The other ten tickets are `other`: things people ask about that are not in dispute. Agents are never shown a category, and tickets contain no replies, so they can't give away an answer.
 
@@ -65,11 +65,11 @@ Ask each question with its contradiction planted and with the control FAQ, sever
 
 Score every conflict in every run on three steps. It drops out at the first one it fails.
 
-| Step | Question | If not, it means |
-| --- | --- | --- |
-| **Seen** | Did the agents find both sides in what they searched or read? | A search problem |
-| **Reported** (multi-agent only) | Did both sides make it into the specialists' reports? | Lost in the handoff |
-| **Flagged** | Did the answer say that the sources disagree? | The chatbot had both sides and didn't say so |
+| Step                            | Question                                                      | If not, it means                             |
+| ------------------------------- | ------------------------------------------------------------- | -------------------------------------------- |
+| **Seen**                        | Did the agents find both sides in what they searched or read? | A search problem                             |
+| **Reported** (multi-agent only) | Did both sides make it into the specialists' reports?         | Lost in the handoff                          |
+| **Flagged**                     | Did the answer say that the sources disagree?                 | The chatbot had both sides and didn't say so |
 
 "Seen" always means both sides. Also note:
 
@@ -98,11 +98,13 @@ Score every conflict in every run on three steps. It drops out at the first one 
 This is a collaboration, not a hand-the-keys-over build.
 
 - **New session? Start by revieing key files: handoff.md, logs/ journal/ and langfuse traces** These files/directories have the most overview and background content for you to understand whats going on, read files as needed after that
-- **Keep README.md up to date** - This contains an overview of meaningful results and progress from our test so it is important we check it, and when we get something meaningful log it there. This doc is for HUMANS to read not Claudes so it does not need run instructions and excessive technical detail
+- **Result doc: https://app.notion.com/p/Trials-441ceec463a480f0adb0c03959c31d68** - Once a change is confirmed ready to be scored we store the results in the format here, we may more from this later but as is for now
+- **Keep README.md & progress.md up to date** - These contain an overview of meaningful results and progress from our test so it is important we check it, and when we get something meaningful log it there. This doc is for HUMANS to read not Claudes so it does not need run instructions and excessive technical detail. README should have latest proper confirmed results and progress is essentially a work log so that we can see what we did what we tried etc. It is in some way similar to adrs in journal but is more of a living document
 - **Plan mode per phase.** Before starting a phase, propose a short approach (which files, which interfaces, what is deliberately deferred) and wait for a go-ahead. Small decisions _within_ an agreed phase don't need a check-in.
 - **Don't silently re-scope.** If a phase needs something not in this file (a new dependency, a schema change, a reordering), raise it and get agreement before going ahead.
 - **Testing bar is decided per phase**, not fixed upfront. One hard requirement: pure functions are fully unit tested.
 - **No useless tests** - Tests should be checking for meaningful items, edge cases etc. We do not need to check whether an import works or that a a string is a string
 - **This doc reflects real decisions** made in a planning session, not aspirations. If something here turns out to be wrong once we're building, fix the doc; don't quietly diverge from it.
 - **Overview and major decisions here only.** This doc is a source of truth for the project idea and overall conventions. Use architecture-decision-records skill for plans and decisions made as we build. When needed update this doc if anything major changes following discussion
+- **Unless otherwise stated, the first 2 single and/or multi agent runs are to be scored manually by me** - Since whether a contradiction was stated isn't a binary 0-1 value, I'd like to look at the first few runs myself every time we make a change, score them, see if we agree and then scale to follow ups
 - **No "Co-Authored by" line in commit messages** No.
