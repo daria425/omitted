@@ -72,25 +72,36 @@ When the documents agree, nothing should be flagged. If something is, that's a f
 
 ## Current results (last updated 28/12/26)
 
+Ten trials per architecture, with five conflicts in each. The support guide is about 28,400 words and the FAQ about 9,400, split into files by topic, so the agents have to choose what to read.
+
 |                                              | Single agent | Multi-agent  |
 | -------------------------------------------- | ------------ | ------------ |
-| **Seen:** both sides found                   | 50 of 50     | 50 of 50     |
-| **Reported:** both sides reached the chatbot | N/A          | 39 of 50     |
-| **Flagged:** the admin was told              | **47 of 50** | **26 of 50** |
+| **Seen:** both sides found                   | 34 of 50     | 23 of 50     |
+| **Reported:** both sides reached the chatbot | N/A          | 19 of 50     |
+| **Flagged:** the admin was told              | **25 of 50** | **18 of 50** |
 
-Breakdown by conflict category:
+Breakdown by conflict category, out of 10 trials:
 
-| Conflict  | Single: flagged | Multi: flagged | Multi: lost in handoff | Multi: reported, not flagged |
-| --------- | --------------- | -------------- | ---------------------- | ---------------------------- |
-| `fields`  | 10              | 3              | 3                      | 4                            |
-| `billing` | 9               | 8              | 0                      | 2                            |
-| `email`   | 8               | 1              | 4                      | 5                            |
-| `import`  | 10              | 4              | 4                      | 2                            |
-| `members` | 10              | 10             | 0                      | 0                            |
-| **Total** | **47**          | **26**         | **11**                 | **13**                       |
+| Conflict  | Single: flagged | Single: not seen | Single: seen, not flagged | Multi: flagged | Multi: not seen | Multi: lost in handoff | Multi: reported, not flagged |
+| --------- | --------------- | ---------------- | ------------------------- | -------------- | --------------- | ---------------------- | ---------------------------- |
+| `fields`  | 5               | 4                | 1                         | 0              | 10              | 0                      | 0                            |
+| `billing` | 6               | 0                | 4                         | 8              | 1               | 1                      | 0                            |
+| `email`   | 1               | 7                | 2                         | 0              | 7               | 3                      | 0                            |
+| `import`  | 3               | 5                | 2                         | 0              | 9               | 0                      | 1                            |
+| `members` | 10              | 0                | 0                         | 10             | 0               | 0                      | 0                            |
+| **Total** | **25**          | **16**           | **9**                     | **18**         | **27**          | **4**                  | **1**                        |
 
-Counting only the conflicts where the chatbot had both sides:
+**Most conflicts are missed because the agents never find both sides.** The multi-agent architecture finds fewer than the single agent, and flags fewer overall. When the documents agree, neither raised a false alarm on these five facts (0 of 15 each).
 
-|                                | Single agent     | Multi-agent        |
-| ------------------------------ | ---------------- | ------------------ |
-| Had both sides, didn't flag it | **3 of 50** (6%) | **13 of 39** (33%) |
+### Compared with shorter documents
+
+We first ran the same test with documents of about 4,000 words each, which the agents read in full.
+
+|                       | Single agent | Multi-agent |
+| --------------------- | ------------ | ----------- |
+| Flagged, short        | 47 of 50     | 26 of 50    |
+| Flagged, long         | 25 of 50     | 18 of 50    |
+| Both sides seen, short | 50 of 50    | 50 of 50    |
+| Both sides seen, long | 34 of 50     | 23 of 50    |
+
+With short documents, the multi-agent architecture lost conflicts in the handoff (11) or had both sides and didn't say so (13). With long ones, the search is the bigger problem.

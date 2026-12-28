@@ -121,7 +121,7 @@ Stricter reports could help with the 11 conflicts lost in the handoff. They may 
 
 Daria scored trial 1. Claude scored trials 2 to 10, and Daria then reviewed the three borderline cells and changed one. The rest of Claude's scores haven't been double-checked. We didn't run the version where the documents agree in this batch, so it says nothing new about false alarms.
 
-### 6. A larger knowledge base (in progress)
+### 6. A larger knowledge base
 
 In the tests above, each specialist read its whole document in one go. Real systems have far more to read, so we made the documents bigger: about 28,400 words for the support guide and 9,400 for the FAQ, split into files by topic. Nothing else about the test changed, and the same five contradictions are planted.
 
@@ -129,14 +129,31 @@ We read both sources in full to look for accidental contradictions, and left out
 
 Agents no longer read everything: they pick files and search for keywords. Four early runs from 28/12/26 are set aside and weren't scored.
 
-**Trial 1**, scored by Daria and checked by Claude against the traces:
+We ran ten paired trials with the planted FAQ, and three pairs where the documents agree.
 
-| Conflict  | Single agent | Multi-agent     |
-| --------- | ------------ | --------------- |
-| `fields`  | not seen     | not seen        |
-| `billing` | not flagged  | flagged         |
-| `email`   | not seen     | lost in handoff |
-| `import`  | not seen     | not seen        |
-| `members` | flagged      | flagged         |
+|                                              | Single agent | Multi-agent  |
+| -------------------------------------------- | ------------ | ------------ |
+| **Seen:** both sides found                   | 34 of 50     | 23 of 50     |
+| **Reported:** both sides reached the chatbot | N/A          | 19 of 50     |
+| **Flagged:** the admin was told              | **25 of 50** | **18 of 50** |
 
-Conflicts now go missing before the handoff, because an agent never opens the right file or reads only part of it. The admin can then be told one side as fact: the single agent said that deactivating a field erases its data, having read only the FAQ. It's one trial, so this may not hold.
+| Conflict  | Single: flagged | Single: not seen | Single: seen, not flagged | Multi: flagged | Multi: not seen | Multi: lost in handoff | Multi: reported, not flagged |
+| --------- | --------------- | ---------------- | ------------------------- | -------------- | --------------- | ---------------------- | ---------------------------- |
+| `fields`  | 5               | 4                | 1                         | 0              | 10              | 0                      | 0                            |
+| `billing` | 6               | 0                | 4                         | 8              | 1               | 1                      | 0                            |
+| `email`   | 1               | 7                | 2                         | 0              | 7               | 3                      | 0                            |
+| `import`  | 3               | 5                | 2                         | 0              | 9               | 0                      | 1                            |
+| `members` | 10              | 0                | 0                         | 10             | 0               | 0                      | 0                            |
+| **Total** | **25**          | **16**           | **9**                     | **18**         | **27**          | **4**                  | **1**                        |
+
+- **Most conflicts now go missing before the handoff.** The agents never open the right file, or read only part of it. In the smaller test, both sides were found every time.
+- **The multi-agent architecture finds less.** The support guide specialist never found the rule about deactivating a field in any trial. In every trial, the chatbot asked both specialists a general question before it opened any tickets.
+- **When the chatbot had both sides, the multi-agent one nearly always said so:** it missed 1 of 19. The single agent missed 9 of 34. The 19 are nearly all `billing` and `members`, so this isn't a like-for-like comparison.
+- **The single agent gave one side as fact more often:** 14 times, against 5. The multi-agent answers usually left the topic out.
+- **No false alarms** on the five facts: 0 of 15 for each architecture.
+
+If an answer skips a topic after both sides were found, we count it as not flagged. That happened twice, both with the single agent.
+
+The documents also had an accidental contradiction, about whether the Pro (Early) plan includes custom roles. Several multi-agent answers pointed it out. We didn't count it as a false alarm, and cut it from both documents after these runs.
+
+Daria scored trial 1 and Claude checked it against the traces. Claude scored trials 2 to 10 and the runs where the documents agree. Daria then decided the borderline cases, changing one to flagged. The rest of Claude's scores haven't been double-checked.

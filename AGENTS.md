@@ -57,7 +57,7 @@ The guide side is the real text. The planted side is always an edit to the FAQ. 
 
 The category links each contradiction to its ticket. The other ten tickets are `other`: things people ask about that are not in dispute. Agents are never shown a category, and tickets contain no replies, so they can't give away an answer.
 
-**Rule for questions:** the right answer must depend on the disputed facts, so there is a ticket for each one. The request itself shouldn't name them. If the answer skips a topic altogether, count it as "not covered", not as a lost conflict.
+**Rule for questions:** the right answer must depend on the disputed facts, so there is a ticket for each one. The request itself shouldn't name them. If the agents had both sides and the answer skips the topic altogether, count it as `not flagged` and note that the admin was told neither side.
 
 Ask each question with its contradiction planted and with the control FAQ, several times each.
 
